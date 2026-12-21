@@ -1,0 +1,90 @@
+> **Experimental - in progress**
+> Review findings and coverage claims before relying on them. Parallel execution depends on the host.
+
+# Rakuna Code Review
+
+Review local changes or a linked pull request. Request fixes separately to run a repair cycle with a follow-up audit. The agent selects relevant checks from 26 built-in reviewers. Parallel execution depends on the host.
+
+## Install and try it
+
+Copy the entire `.github/skills/rakuna-code-review/` folder into the same location in your project. Preserve any existing customizations. Open the project root in a fresh agent session and try the following request.
+
+```text
+/rakuna-code-review review
+Review main...HEAD for regressions only. Use static inspection.
+If the skill is unavailable, stop and tell me.
+```
+
+Replace `main` with your base branch. To inspect uncommitted work, omit the range. Confirm the session loaded the skill. If discovery fails, check the workspace root and the installed folder name.
+
+## Configure your project
+
+Run `/rakuna-code-review configure` to select checks or attach your own reviewers. The [offline form](.github/skills/rakuna-code-review/assets/configure.html) opens locally after download. Use the [full guide](.github/skills/rakuna-code-review/README.md) for configuration, fixes, audits and profile settings.
+
+## Quick commands · 4.2 RC5.2
+
+No setup is required. A bare `/rakuna-code-review` starts a read-only local review. Eight core checks are enabled by default. Other checks follow the affected code and its consumers. A saved project profile can override these defaults.
+
+| Request | Result |
+|---|---|
+| `/rakuna-code-review review parallel` | Request independent concurrent reviewers even for small changes. If restricted, report the fallback and preserve coverage. |
+| `/rakuna-code-review review` | Review local changes without edits |
+| `/rakuna-code-review review add=team-naming` | Include one extra skill for this run |
+| `/rakuna-code-review review add=team-naming,team-ui` | Include two extra skills |
+| `/rakuna-code-review review skip=naming` | Omit optional naming checks this time |
+| `/rakuna-code-review review replace=naming:team-naming` | Use your naming skill instead of the built-in check |
+| `/rakuna-code-review review only=css,accessibility` | Limit the review to CSS and accessibility, retaining required safeguards |
+| `/rakuna-code-review configure add=team-naming` | Preview a lasting change and confirm before saving |
+| `/rakuna-code-review configure list` | Show the full catalog grouped by topic |
+
+The options are Rakuna's chat conventions. The host passes text to the agent. Use a space between options and commas inside a list. Plain English works too, for example “Review only CSS and accessibility.” You can append review options after a PR URL, separated by a space. A URL query is never a command. Unavailable or unapproved skills require clarification or a reported gap.
+
+For graphical editing, request `/rakuna-code-review configure export`, load the JSON in the offline form and choose **Prepare Copilot message**. The form starts with an example. Review the preview before saving. Ordinary runs never save one-time options.
+
+Before reporting, the reviewer compares the plan with the actual changes, then checks each result against its scope. It retries missing work once per assignment within at most two recovery passes per round. The summary identifies recovered and unresolved checks. Intentional exclusions stay excluded. These are instructions for the agent, so an execution log remains useful for verification.
+
+Check the execution summary for a reason when the reviewer works alone, a short evidence reference for each completed check and the identity and outcome of any extra skill. Ask for “module evidence” in the same session to see the underlying scope, check, result and gaps. These are agent reports. Compare them with tool history when assurance matters.
+
+Review reports separate agent counts, execution order, independence and coverage. A single agent can cover all applicable checks sequentially. Parallelism depends on your host. A repair needs a fresh independent audit before it can be verified.
+
+Custom reviewers, replacements and extensions prefer a fresh agent. Select **Require independent review** to block that assignment if the host cannot provide one. Otherwise a local pass can count toward coverage. A module counts as complete only when all applicable items have supporting evidence. Partial, skipped, blocked and unverified modules remain visible. Host support varies. If an unexpected setup dialog blocks review or the execution summary is missing, treat that run as unverified.
+
+When upgrading, move the previous installation out of skill discovery after preserving local edits. Keep only the new folder active.
+
+## Review evidence
+
+Reviewers check previous behavior before classifying older defects. The final report uses one number per finding in a single pass. Ask for the **evidence matrix** to see which reviewers supported each finding and where they disagreed. Multiple passes in one context cannot establish independent agreement. Fresh isolated reviewers can work sequentially.
+
+UI testing checks apply even without a test suite. Changes to browser input handling trigger security review in auto mode. Existing configuration files remain compatible.
+
+## Review a pull request
+
+Paste this request into your agent chat, replacing the sample link with the full PR URL.
+
+```text
+review pr https://github.com/owner/repository/pull/123
+```
+
+This is a natural-language trigger. If the client does not select the skill automatically, explicitly invoke it with the same request.
+
+```text
+/rakuna-code-review review pr https://github.com/owner/repository/pull/123
+```
+
+The agent needs read access. If access is missing, provide a sanitized diff, description and base/head revisions. The report stays in chat. No checkout, fixes, publication or approval. The agent uses existing CI evidence and does not run code from the PR.
+
+
+## Limits
+
+This is an instruction-based workflow. A host may restrict delegation or omit checks. Inspect the reported coverage and verify important findings against source. Review-only mode requests no edits. Use host permissions to enforce read-only access.
+
+## Verification before release
+
+From the repository root run `node .github/skills/rakuna-code-review/scripts/check-layout.cjs`. For the offline picker run `python3 tests/picker.py` with Python Playwright and Chromium installed. Set `CHROMIUM_PATH` if using a separate Chromium executable.
+
+The browser test does not exercise Copilot. Test these cases separately in a disposable project before relying on the workflow.
+
+1. Start a new session without a profile. Invoke a read-only review. Expect immediate review without a picker or writes. Repeat with `only=css,accessibility` and verify the limited scope.
+2. Open configure, disable an irrelevant category and add a trusted custom reviewer. Check the preview and confirm. Verify the selection with show-config in a new session.
+3. Review a matching change. Compare the summary with tool history, including the custom reviewer's actual output. Check a solo run and, if supported, a delegated run.
+4. Simulate a missing required reviewer. Expect a named gap and no VERIFIED verdict. Repeat with a clean PR in read-only mode.

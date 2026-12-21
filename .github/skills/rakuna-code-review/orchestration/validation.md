@@ -1,0 +1,110 @@
+## 6. Validate findings before fixing
+
+Maintain one record per root cause. Use stable IDs such as F1 across iterations.
+
+| Field | Required content |
+| --- | --- |
+| Location | Path, line or symbol, affected consumer |
+| Evidence | Trigger, expected vs actual behavior, trace or rule and source revision |
+| Classification | Correctness, security, mandatory standard, best practice, preference or suggestion |
+| Impact | Blocking, major, minor or advisory, with concrete consequence |
+| Origin | Introduced, worsened, pre-existing, fixer regression or unknown |
+| Decision | Fix, defer, reject or request evidence, with reason |
+| Verification | Test or inspection that would disprove the claim |
+
+Validate high-impact claims independently where possible. Challenge each with a counterexample.
+Merge duplicates by root cause and affected behavior, retaining reviewer attribution.
+Keep distinct failures on the same line separate. Resolve incompatible proposals against
+the task contract and verified evidence. Escalate genuine policy conflicts without guessing.
+A reviewer vote alone never establishes correctness.
+
+### Reconcile coverage before deciding the verdict
+
+Use the checklist before accepting findings, editing or reporting. First assign
+each expected row a status from its actual result, including solo work.
+
+- COMPLETE — all applicable items have traceable checks and results.
+- PARTIAL — only a subset was assessed. Identify the remainder.
+- SKIPPED — selected but omitted. Explain why.
+- BLOCKED — a missing prerequisite prevented the required check.
+- UNVERIFIED — claimed work lacks evidence sufficient to establish coverage.
+
+1. **Check selection again.** Start from the actual diff, affected consumers and
+   user requests, independently of the planned rows. Compare with catalog
+   triggers and exclusions. For example, changed interactive controls trigger
+   accessibility even if the first plan omitted it. Apply the same profile,
+   focused scope, off, replace, extend and mandatory rules. Append missed
+   assignments with the reason. Never shrink the original expected set.
+2. **Check evidence.** Match every row to its scope, applicable rules and
+   triggered guides. A file read, unrelated finding or sample of a larger set
+   cannot close a row. A clean check needs a concrete observation. For a CSS
+   cascade finding require the visual guide and distinguish inference from
+   observation. Flag absent returns as SKIPPED and unsupported claims as
+   UNVERIFIED. Keep disabled and inapplicable topics outside totals with reasons.
+3. **Recover before reporting.** For each recoverable gap, actually perform
+   the missing work using sections 3–5 on the same revisions. Include newly
+   discovered checks. Request only missing scope or evidence. A permitted solo
+   pass suffices unless independence is required. Preserve mode, permissions,
+   trust and source checks. Do not repeat a blocked action or relax a constraint.
+4. **Reconcile again.** Merge new findings by root cause. Update each original
+   row once, retaining its prior status and new evidence. Repeat steps 1–2. Return to step 3 only for fresh recoverable gaps.
+   Stop when complete, when no new evidence is possible, or after one recovery
+   attempt per assignment and at most two recovery passes per round. These
+   passes do not reset the budget or count as writer rounds. Never retry
+   completed scope. On a changed revision invalidate affected results and
+   report the mismatch instead of combining snapshots.
+
+Record recovered and remaining gaps. COMPLETE + PARTIAL + SKIPPED + BLOCKED +
+UNVERIFIED must equal the final expected count. If the inventory or arithmetic
+cannot be established, report UNKNOWN coverage. An unresolved expected check
+or unknown inventory prevents VERIFIED. Withhold dependent fixes. Preserve
+OPEN for confirmed defects, otherwise use INCOMPLETE. For a retrospective
+evidence-only request, do not rerun checks or reconstruct missing evidence.
+
+### Verify origin and attribution
+
+Before calling a defect pre-existing, trace the same trigger through the base and
+current revisions. Record the base revision, path or symbol and prior observable
+outcome. Check callers and data together, including indirect lookups. A pre-existing
+helper can acquire a new failing caller. Mark increased impact as worsened. If the
+comparison is inconclusive, report origin unknown and the missing evidence. Keep
+confirmed current harm visible without claiming the change introduced it.
+
+When combining reviews, record a compact internal matrix by finding and reviewer.
+Link each entry to returned evidence, including relevant coverage notes. Mark
+confirmed (correct mechanism and outcome), partial (unsupported or wrong cause),
+contradicted (counterevidence), or unassessed (silent or outside scope). Recheck
+partial and conflicting claims against the code. Keep the original attribution
+even if you repair the explanation. Record orchestrator additions separately.
+
+Only count distinct independent submissions with confirmed evidence. Do not count
+the orchestrator, repeated passes, agreement on symptoms alone or inferred votes.
+If original returns or independence cannot be verified, omit consensus claims.
+One reproducible trace can establish a defect even without agreement.
+
+For public or potentially shared retirement decisions, honor consumers.requireDiscovery
+(default false). When true, collect once per scope the known projects, unknown external
+consumers, pinned versions and approved usage evidence. Reuse prior confirmed answers.
+Ask only for missing facts. This never grants access beyond consumers.mode or approved
+roots. If unanswered or incomplete, report unverified consumer usage and continue
+contract comparison. Block removal, not independent checks.
+
+Apply this validation gate to ALL reviewers, including replacements and extensions.
+Respect confirmed server keys and unchanged pass-through terminology. Reject cosmetic
+churn, redundant mapping and automatic edits to serialized keys or published names.
+Keep material but unproven semantic ambiguity advisory as “Potential Naming Issue”.
+Preserve evidence of actual contract violations and wrong values as separate defects.
+
+Before accepting any deletion, resolve public API and dynamic-use evidence first.
+A possible contract or side effect vetoes automatic removal even with a disabled or
+unavailable reviewer. Never infer removal authority from missing internal callers.
+Treat a confirmed minimal or balanced comment policy as an adopted style rule only
+inside authorized scope. No incidental repository-wide cleanup.
+
+Accept fixes for verified in-scope defects and applicable mandatory violations.
+Apply stylistic changes only when requested or explicitly adopted in the profile or project.
+Keep optional suggestions out of the fix loop. Do not promote preference to blocker.
+Treat missing review coverage as a report limitation, separate from defects in the code.
+When no fixes qualify, skip the fixer and verify the overall outcome.
+
+For read-only review go straight to section 9. For local repair and audit use the selected mode files for sections 7–8.

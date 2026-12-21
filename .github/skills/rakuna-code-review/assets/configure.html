@@ -1,0 +1,201 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rakuna Code Review · Settings</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:820px;padding:22px 16px 90px;background:#f5f7f9;color:#182e40;font:16px/1.45 system-ui}h1{font-size:26px;margin:4px 0}h2{font-size:18px;margin:23px 0 9px}p,small{color:#516479}small{display:block;font-size:13px}strong{display:block;color:#057454;font-size:13px}article{background:white;padding:13px;border-bottom:1px solid #dfe6ec;display:grid;grid-template-columns:1fr auto;gap:7px;border-radius:7px}label{display:flex;align-items:start;gap:9px;cursor:pointer;font-weight:600}input[type=checkbox]{width:19px;height:19px;accent-color:#007454;flex-shrink:0}button,select,input,textarea{font:inherit;border:1px solid #b7c6d0;border-radius:7px;padding:8px;background:white;color:inherit;max-width:100%}button{cursor:pointer;margin:3px}select{align-self:start}input[type=text],textarea{width:100%;grid-column:1/-1}footer{background:#f5f7f9;position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;padding:9px;gap:12px}footer button{background:#08664f;color:white}#message{color:#92451c}details{padding:10px 0}summary{cursor:pointer}code{overflow-wrap:anywhere}
+#handoff{background:#fff;padding:14px;border:1px solid #b7c6d0;border-radius:10px}#handoff textarea{font:14px monospace}button:focus-visible{outline:3px solid #168875} @media(max-width:540px){article{grid-template-columns:1fr}footer{flex-wrap:wrap;gap:2px}body{padding-bottom:140px}}
+[hidden]{display:none!important}article input,article select,article label{min-width:0} article span{overflow-wrap:anywhere}
+</style>
+<h1>Rakuna Code Review</h1>
+<p id="intro">React and TypeScript example without Next.js. Load your project recommendations with <code>/rakuna-code-review configure export</code>.</p>
+<details><summary>Load saved selection</summary><input type=file id=file accept=".json"><textarea id=paste placeholder="Or paste JSON" rows=4></textarea><button id=apply>Load JSON</button></details>
+<details><summary>Choose a skills folder for suggestions</summary>
+<p>Choose the parent folder. The browser may ask to upload it. This page reads file paths locally and sends nothing.</p>
+<input id="folder" type="file" webkitdirectory multiple aria-label="Skills folder">
+<button id="forget" type="button">Disconnect</button>
+<small id="status" role="status">You can also type a path manually.</small></details>
+<p><small>Custom reviewers prefer a fresh agent. Select <b>Require independent review</b> only if a solo pass is insufficient. When delegation is unavailable, that check will be marked blocked.</small></p>
+<small>Auto when relevant · On for every initial review · Replace or Extend with another skill. Uncheck to disable.</small>
+<p id=message role=status></p><main></main>
+<details><summary>Naming preferences · check 26</summary>
+<p>Built-in reviewer only. These choices never authorize renaming wire keys or public APIs.</p>
+<div><label><input type="checkbox" id="preserveBackendNames">Keep backend vocabulary</label></div>
+<div><label><input type="checkbox" id="preservePublicApiNames">Keep published API vocabulary</label></div>
+<div><label><input type="checkbox" id="preferDomainNames">Prefer domain names for business data</label></div>
+<div><label><input type="checkbox" id="avoidRedundantMappings">Avoid extra mapping layers</label></div>
+<div><label><input type="checkbox" id="detectNamingDrift">Recheck unchanged names when behavior changes</label></div>
+<div><label><input type="checkbox" id="reportLowConfidence">Show missing naming evidence as questions</label></div>
+</details>
+<h2>Test permissions</h2>
+<label><input type="checkbox" id="explicitTests">Require explicit requests for running or changing tests</label>
+<p><small>Running and editing are separate permissions. Project and read-only restrictions always apply.</small></p>
+<h2>Comment and library settings</h2>
+<label for="policy">Comment policy</label>
+<select id="policy"><option value="balanced">Balanced</option><option value="minimal">Minimal</option><option value="preserve">Preserve</option></select>
+<p><small>Minimal removes obvious narration in authorized fixes. Preserve reports drift without editing comments. All modes protect useful rationale and directives.</small></p>
+<label for="scope">Consumer analysis</label>
+<select id="scope"><option value="api-only">Public API only</option><option value="workspace">Current workspace</option><option value="explicit">Explicit projects</option><option value="hybrid">Hybrid</option></select>
+<label><input type="checkbox" id="discovery">Require consumer discovery before public API retirement</label>
+<small>Ask for missing consumer and usage evidence. This does not grant repository access.</small>
+<div id="locations" hidden><label for="projects">Consumer projects or aliases, one per line</label><textarea id="projects" rows="3" placeholder="../payments-app"></textarea><small>Paths appear in the downloaded JSON. Approve access separately in chat.</small></div><h2>Custom reviewers</h2>
+<h2>Custom reviewers</h2><small>Run a separate skill for matching files. Enter one glob per line, such as **/*.java.</small>
+<div id="custom"></div><button id="add">+ Add custom reviewer</button>
+<p>To save your profile, attach the downloaded JSON to <code>/rakuna-code-review configure import</code> and confirm the changes.</p>
+<button id="prepare" type="button">Prepare Copilot message</button>
+<section hidden id="handoff"><label for="command">Copy this message into Copilot to configure the project</label>
+<small>Review the selection in chat and confirm before saving. For an open read-only review, send only the JSON as your reply.</small>
+<textarea id="command" rows="7" readonly></textarea><button id="selectAll" type="button">Select message</button></section>
+<footer><span id=count></span><button id=save>Download selection</button></footer>
+<script>
+const catalog=[["requirements", "Requirements", "criteria or behavior"], ["correctness", "Correctness", "logic or data"], ["errors", "Error handling", "failure paths"], ["concurrency", "Concurrency", "async work"], ["boundaries", "Security boundaries", "data or trust boundaries"], ["compatibility", "Compatibility", "public contracts"], ["impact", "Blast radius", "shared consumers"], ["coverage", "Test coverage", "changed behavior"], ["javascript", "JavaScript", "JS or TS"], ["readability", "Readability", "JS or TS expressions"], ["typescript", "TypeScript", "TS sources"], ["react", "React", "React components or hooks"], ["async-ui", "Async UI", "requests or UI state"], ["component-api", "Component API", "props or composition"], ["design-system", "Design system", "UI library or tokens"], ["accessibility", "Accessibility", "interactive UI"], ["nextjs", "Next.js", "Next.js workspace and relevant route or rendering"], ["browser-css", "CSS Reviewer & Browser", "style impact, DOM, browser or locale"], ["security", "Security", "changes to browser input handling, data flow to requests, rendering of untrusted content or navigation"], ["performance", "Performance", "render or loading cost"], ["testing", "Testing", "UI behavior (even without a test suite), stories, mocks or tests"], ["dead-code", "Dead Code", "lost uses, ignored results, configuration, assets, jobs or contracts"], ["comments", "Comment Quality", "changed logic, contracts, documentation or comments"], ["public-api", "Library & Public API", "package entry points, libraries or shared contracts"], ["critical-ui", "Critical UI Bugs", "user flows, text, transactions and recovery"], ["naming", "Naming", "new names or changed meaning, including contract boundaries"]], $=id=>document.getElementById(id), main=document.querySelector('main'), modes=['auto','on','replace','extend'], format='review-selection-v4';
+let checks=Object.fromEntries(catalog.map(([id,name,h],i)=>[id,{mode:i===16?'off':'auto',reason:i===16?'':h,skill:''}]));
+let reviewers=[]
+function indexFolder(files){
+ const found=new Set()
+ for(const file of files){
+  if(file.name!=='SKILL.md')continue
+  const parts=file.webkitRelativePath.split('/').slice(1)
+  if(parts.length<2||parts.some(x=>!x||x==='.'||x==='..'||x==='.git'||x==='node_modules'))continue
+  found.add(parts.join('/'))
+ }
+ reviewers=[...found].sort().map(file=>({file,name:file.split('/').at(-2).toLowerCase()}))
+ $('status').textContent=reviewers.length?'Skills found: '+reviewers.length+'. Type at least two characters for suggestions.':'No skills found. Choose a parent folder or enter a path manually.'
+ render()
+}
+$('folder').onchange=e=>indexFolder(e.target.files)
+$('forget').onclick=()=>{$('folder').value='';indexFolder([]);$('status').textContent='Suggestions disabled.'}
+function findMatches(value){
+ const q=value.trim().toLowerCase()
+ if(q.length<2)return []
+ const rank=n=>n===q?0:n.startsWith(q)?1:2
+ return reviewers.filter(r=>r.name.includes(q)).sort((a,b)=>rank(a.name)-rank(b.name)).slice(0,5)
+}
+function el(tag,t){let n=document.createElement(tag);n.textContent=t||'';return n}
+function picker(c,path){
+const suggestions=el('div');suggestions.style.gridColumn='1 / -1';suggestions.hidden=true
+function suggest(){
+ suggestions.replaceChildren();suggestions.hidden=true
+ if(path.hidden||!reviewers.length||path.value.trim().length<2)return
+ const hits=findMatches(path.value)
+ if(!hits.length)suggestions.append(el('small','No matches. Enter a path manually.'))
+ for(const hit of hits){
+  const button=el('button',hit.file);button.type='button';button.style.overflowWrap='anywhere'
+  button.onclick=()=>{path.value=c.skill=hit.file;suggestions.hidden=true;path.focus()}
+  suggestions.append(button)
+ }
+ suggestions.hidden=false
+}
+return {suggestions,suggest}}
+let custom=[],hasCustom=false
+function independentChoice(c, name) {
+ const label=el('label'), box=el('input')
+ box.type='checkbox'
+ box.checked=c.requireIndependent===true
+ box.setAttribute('aria-label',name+' requires independent review')
+ box.onchange=()=>{c.requireIndependent=box.checked}
+ label.style.gridColumn='1 / -1'
+ label.append(box,el('span','Require independent review'))
+ return label
+}
+function validFlag(c){return c.requireIndependent===undefined||typeof c.requireIndependent==='boolean'}
+function validCustom(rows){
+ return Array.isArray(rows)&&rows.every(c=>c&&validFlag(c)&&typeof c.id==='string'&&c.id.trim()&&!catalog.some(([key])=>key===c.id.trim())&&typeof c.skill==='string'&&c.skill.trim()&&typeof c.enabled==='boolean'&&Array.isArray(c.when)&&c.when.length&&c.when.every(g=>typeof g==='string'&&g.trim()))&&new Set(rows.map(c=>c.id.trim())).size===rows.length
+}
+function renderCustom(){
+ const root=$('custom');root.replaceChildren()
+ custom.forEach((c,i)=>{
+ const row=el('article'),label=el('label'),box=el('input'),remove=el('button','Remove')
+ box.type='checkbox';box.checked=c.enabled;box.onchange=()=>c.enabled=box.checked
+ label.append(box,el('span','Reviewer '+(i+1)))
+ remove.onclick=()=>{custom.splice(i,1);renderCustom()}
+ const id=el('input'),path=el('input'),patterns=el('textarea')
+ id.type=path.type='text';id.placeholder='Unique ID, e.g. spring';path.placeholder='Skill name or path to SKILL.md'
+ id.value=c.id;path.value=c.skill;patterns.value=c.when.join('\n');patterns.placeholder='File patterns, one per line'
+ for(const field of [id,path,patterns])field.setAttribute('aria-label',field.placeholder)
+ const {suggestions,suggest}=picker(c,path)
+ id.oninput=()=>c.id=id.value.trim()
+ path.oninput=()=>{c.skill=path.value.trim();suggest()}
+ patterns.oninput=()=>c.when=patterns.value.split('\n').map(x=>x.trim()).filter(Boolean)
+ row.append(label,remove,id,path,suggestions,patterns,independentChoice(c,"Reviewer "+(i+1)));root.append(row)
+ })
+}
+$('add').onclick=()=>{hasCustom=true;custom.push({id:'',skill:'',when:['**/*.java'],enabled:true});renderCustom();$('custom').lastChild.children[2].focus()}
+function count(){$('count').textContent=Object.values(checks).filter(c=>c.mode!=='off').length+' of '+catalog.length}
+function render(){renderCustom();main.replaceChildren();catalog.forEach(([id,name,h],i)=>{
+if(i===24)main.append(el('h2','User flows and naming'));if(i===21)main.append(el('h2','Maintenance and libraries'));if(i===0||i===8)main.append(el('h2',i?'Frontend':'Core'));
+let c=checks[id],row=el('article'),lab=el('label'),box=el('input'),title=el('span',name),sel=el('select'),path=el('input');
+box.type='checkbox';box.checked=c.mode!=='off';box.id=id;
+if(c.reason)title.append(el('strong','Recommended'),el('small',c.reason));
+lab.append(box,title);sel.setAttribute('aria-label',name+' mode');
+modes.forEach(m=>sel.add(new Option(m[0].toUpperCase()+m.slice(1),m)));sel.value=box.checked?c.mode:'auto';
+path.type='text';path.placeholder='Skill name or path to SKILL.md';path.value=c.skill;path.setAttribute('aria-label',name+' skill');
+const {suggestions,suggest}=picker(c,path)
+const independence=independentChoice(c,name)
+function sync(){suggestions.hidden=true;sel.disabled=!box.checked;c.mode=box.checked?sel.value:'off';independence.hidden=path.hidden=!['extend','replace'].includes(c.mode);count()}
+box.onchange=sel.onchange=sync;path.oninput=()=>{c.skill=path.value.trim();suggest()};path.onkeydown=e=>{if(e.key==="Escape")suggestions.hidden=true};row.append(lab,sel,path,independence,suggestions);main.append(row);sync()})}
+let generation=0
+const hasProjects=()=>['explicit','hybrid'].includes($('scope').value)
+$('scope').onchange=()=>{$('locations').hidden=!hasProjects()}
+$('scope').value='api-only';$('policy').value='balanced';$('projects').value=''
+const namingDefaults={"preserveBackendNames": true, "preservePublicApiNames": true, "preferDomainNames": true, "avoidRedundantMappings": true, "detectNamingDrift": true, "reportLowConfidence": false}
+const namingKeys=Object.keys(namingDefaults)
+for(const key of namingKeys)$(key).checked=namingDefaults[key]
+const namingSelection=()=>Object.fromEntries(namingKeys.map(key=>[key,$(key).checked]))
+function load(text){hideMessage();try{let obj=JSON.parse(text),v=obj.checks;const old=obj.format==='review-selection-v2'?21:obj.format==='review-selection-v3'?24:0
+if(old){if(Object.keys(v).length!==old||!catalog.slice(0,old).every(([id])=>Object.hasOwn(v,id)))throw Error()
+for(const [key] of catalog.slice(old))v[key]={...checks[key]}}
+if((!old&&obj.format!==format)||Object.keys(v).length!==catalog.length)throw Error()
+if(obj.naming!==undefined&&(!obj.naming||typeof obj.naming!=='object'||Array.isArray(obj.naming)||Object.entries(obj.naming).some(([k,v])=>!namingKeys.includes(k)||typeof v!=='boolean')))throw Error()
+if(obj.testPolicy!==undefined&&!['standard','explicit'].includes(obj.testPolicy))throw Error()
+const policy=obj.comments===undefined?$('policy').value:obj.comments?.policy
+const discovery=obj.consumers?.requireDiscovery
+if(discovery!==undefined&&typeof discovery!=='boolean')throw Error()
+const scope=obj.consumers===undefined?$('scope').value:obj.consumers?.mode
+const projects=obj.consumers===undefined?$('projects').value.split('\n').filter(Boolean):obj.consumers?.projects
+if(!['minimal','balanced','preserve'].includes(policy)||!['api-only','workspace','explicit','hybrid'].includes(scope)||!Array.isArray(projects)||!projects.every(x=>typeof x==='string'&&x.trim()&&!/[\r\n]/.test(x)))throw Error()
+if(scope==='explicit'&&!projects.length)throw Error()
+for(let [id] of catalog){let c=v[id];if(!c||!validFlag(c)||!['off',...modes].includes(c.mode)||typeof c.reason!=='string'||typeof c.skill!=='string')throw Error()
+ if(['replace','extend'].includes(c.mode)&&!c.skill.trim())throw Error()
+ if(c.requireIndependent===undefined&&c.skill&&c.skill===checks[id].skill&&checks[id].requireIndependent!==undefined)
+  c.requireIndependent=checks[id].requireIndependent
+}
+if(obj.custom!==undefined&&!validCustom(obj.custom))throw Error()
+if(obj.testPolicy!==undefined)$('explicitTests').checked=obj.testPolicy==='explicit'
+for(const [key,value] of Object.entries(obj.naming||{}))$(key).checked=value
+if(obj.custom!==undefined){
+ custom=obj.custom.map(({id,skill,when,enabled,requireIndependent})=>{
+  const prev=custom.find(x=>x.id===id&&x.skill===skill)
+  return {id,skill,when,enabled,requireIndependent:requireIndependent??prev?.requireIndependent}
+ })
+ hasCustom=true
+}
+$('policy').value=policy;$('scope').value=scope;$('projects').value=projects.join('\n');$('scope').onchange()
+if(discovery!==undefined) $("discovery").checked=discovery;checks=v;render();$('intro').textContent='Selection loaded. Check your settings before export.';$('message').textContent=''}catch{$('message').textContent='Invalid selection. Existing settings preserved.'}}
+$('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ hideMessage();const pending=++generation;$('prepare').disabled=$('save').disabled=true
+ try{const data=await file.text();if(generation===pending)load(data)}
+ catch{if(generation===pending)$('message').textContent='File read failed. Your previous selection is still active.'}
+ finally{if(generation===pending)$('prepare').disabled=$('save').disabled=false}
+}
+$('apply').onclick=()=>{generation++;$('prepare').disabled=$('save').disabled=false;load($('paste').value)}
+function serialize(){
+const projects=hasProjects()?$('projects').value.split('\n').map(x=>x.trim()).filter(Boolean):[]
+if($('scope').value==='explicit'&&!projects.length){$('message').textContent='Add a consumer project or choose Public API only.';$('projects').focus();return null}
+if(!validCustom(custom)){const msg=$('message');msg.textContent='Provide a unique ID, skill and file pattern for each custom reviewer.';msg.scrollIntoView?.();return null}
+$('message').textContent='';let out={};for(const [id] of catalog){let c=checks[id],needs=['replace','extend'].includes(c.mode);if(needs&&!c.skill.trim()){let p=$(id).closest('article').querySelector('input[type=text]');p.focus();p.setCustomValidity('Choose a skill');p.reportValidity();p.setCustomValidity('');return null}
+out[id]={mode:c.mode,reason:c.reason,skill:needs?c.skill.trim():'',...(needs&&c.requireIndependent!==undefined?{requireIndependent:c.requireIndependent}:{})}}return JSON.stringify({format,checks:out,testPolicy:$('explicitTests').checked?'explicit':'standard',naming:namingSelection(),comments:{policy:$('policy').value},consumers:{mode:$('scope').value,projects,requireDiscovery:!!$('discovery').checked},...(hasCustom?{custom}:{})},null,2)}
+$('save').onclick=()=>{let s=serialize();if(!s)return;let a=el('a');a.href=URL.createObjectURL(new Blob([s],{type:'application/json'}));a.download='review-selection.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};render()
+function hideMessage(){$('handoff').hidden=true;$('command').value=''}
+for(const event of ['input','change','click'])document.addEventListener?.(event,e=>{
+ if(!e.target.closest('#handoff,#prepare'))hideMessage()
+},true)
+$('selectAll').onclick=()=>{$('command').focus();$('command').select()}
+$('prepare').onclick=()=>{
+ hideMessage()
+ const data=serialize()
+ if(!data)return
+ $('command').value='/rakuna-code-review configure import\n'+data
+ $('handoff').hidden=false
+ $('handoff').scrollIntoView({block:'center'})
+ $('selectAll').click()
+}
+</script></html>

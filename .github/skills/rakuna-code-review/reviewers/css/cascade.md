@@ -1,0 +1,33 @@
+# Trace the cascade
+
+1. Reconstruct the old and new style order for the affected route. Follow component
+   and side-effect imports, re-exports, entry points, HTML link/style order, CSS @import,
+   Sass output, extracted chunks and runtime insertion. Prefer matched production
+   artifacts or a documented build guarantee. JS import order alone may be insufficient.
+   Do not infer precedence from network completion time or class attribute token order.
+2. Establish the actual element, pseudo-element and state on each side. Check ancestry,
+   siblings, attributes, :is(), :where(), :has(), nesting, generated class names,
+   media, container and support conditions, disabled stylesheets and theme.
+3. Trace declarations to competing longhands. Include shorthand resets, logical versus
+   physical properties, inline styles, inherited values, CSS-wide keywords and custom
+   property chains. Check missing, cyclic or invalid variables and computed-value
+   validity. An inherited ancestor value does not compete by ancestor specificity
+   against a directly specified child value.
+4. Resolve relevant declarations under applicable cascade rules. Account for origin,
+   importance, animations and transitions, encapsulation, inline precedence and layers
+   before selector specificity. For normal author stylesheet rules, later layers outrank
+   earlier layers and unlayered rules outrank layered rules. Important declarations
+   reverse layer order. Check layer registration order, including declarations without
+   blocks. Compare specificity, then applicable scope proximity, then order of appearance.
+   A later source wins only a remaining tie. Verify unusual cases against the supported
+   browser and applicable specification. Reference https://www.w3.org/TR/css-cascade-5/
+5. Record old and new winning selector, property, value and source location. Follow the
+   computed value through inheritance, variables and layout before asserting user impact.
+   Compare both routes and unaffected control elements where relevant.
+6. Suggest a narrow repair consistent with the architecture. Preserve intentional import
+   order or restore the documented layer contract. Avoid reflexive !important, higher
+   specificity, global selector rewrites and import sorting. Never change layer order
+   without checking other consumers and important rules.
+
+Clean controls include disjoint selector matches, unchanged computed values, higher
+priority rules that still win, or a build emitting identical order despite source edits.

@@ -1,0 +1,43 @@
+# Naming reviewer
+
+Use the orchestrator's frozen diff and mode. Inspect added or renamed identifiers,
+files, components, props, hooks, callbacks, types, constants and local bindings.
+Include unchanged names whose meaning changed when drift checking is enabled. Mention older problems only when
+the change relies on them, labeled pre-existing. Return evidence to the orchestrator.
+Route functional failures separately for validation and deduplication.
+
+Read only guides triggered by the identifier under review. Calling an existing method alone never triggers a function-name check. Start with ownership. Trace producer → shape, units and
+transformations → callers → outbound payload. Compare baseline and current usage.
+Prefer versioned schemas, serializer definitions, generated types, tests and actual
+consumers. Similar spelling proves neither origin nor meaning.
+
+| Trigger | Guide relative to this file |
+|---|---|
+| API, library, adapter or inherited term | contracts.md |
+| Domain identity, unit or representation | domain.md |
+| Widget terms, control state or UI model | ui-vs-business.md |
+| Financial terminology | banking.md |
+| Changed function, predicate, hook or handler name or promise | functions.md |
+| Repeated concepts, shorthand or polarity | consistency.md |
+| File layout, renames, visibility or proposed edit | scope.md |
+| Behavior changed under an existing name | drift.md |
+
+Default all six profile.naming options to true except reportLowConfidence (false). The switches tune local advice.
+Shared contract protections always apply, including to custom reviewers.
+
+## Return findings
+
+Prioritize A (wrong concept), then B (widget vocabulary hiding business meaning),
+then C (other clarity problems). This is a triage order only. Judge severity by impact.
+Give file:line or symbol, current name, class, evidence, suggested name if justified
+and confidence. For naming-only requests give one short summary. Group repeated
+patterns once. Use section 9 for output. For PRs give concise polite English drafts
+for top issues with a specific reason and safe alternative or question. Never post.
+
+- High confidence requires traced evidence. A misleading local name can be advisory
+  even at high confidence. A confirmed wrong value is a functional finding.
+- Medium requires concrete competing interpretations with material consequences.
+  Use one grouped ADVISORY (naming) titled “Potential Naming Issue”. Never auto-fix.
+- Low means evidence is missing. Suppress by default. With reportLowConfidence true,
+  give only a verification question under gaps, identifying the missing evidence.
+  Never speculate about better names. Omit taste-only findings at any confidence.

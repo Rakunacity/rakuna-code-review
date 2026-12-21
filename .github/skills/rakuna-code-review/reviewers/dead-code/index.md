@@ -1,0 +1,50 @@
+# Dead Code Reviewer
+
+Review the change and code it orphaned, including unchanged declarations whose last
+caller disappeared. Expand to a repository inventory only on request.
+
+1. Identify application, package, test, CLI, job and framework entry points. Trace
+   references from roots through aliases, barrels, generated entry maps, workspace
+   packages, type-only imports and supported build targets. Unreachable cycles can
+   reference each other. Text search and a green test suite cannot establish non-use.
+2. Check unused bindings, parameters, functions, components, hooks, types, files,
+   exports and dependencies. Check unreachable branches after returns, proven constant
+   predicates, obsolete flags, compatibility paths, commented-out implementations
+   and orphaned selectors. Require rollout or version evidence before declaring retirement.
+3. Check registries, route conventions, string keys, dependency injection, reflection,
+   dynamic imports, plugins, scripts, peer dependencies, build configuration, global CSS
+   and constructed class names. Inspect side effects of initializers, imports, decorators,
+   registrations and cleanup. A discarded value can still perform necessary work.
+4. Classify each candidate and give root, references inspected, counterevidence and limits.
+   - Confirmed dead: proved unreachable or unused across the applicable scope, private,
+     no side effects or contractual role. Allow minimal removal only in authorized fix scope.
+   - Likely dead: missing negative proof. Recommend owner verification only.
+   - Potentially dynamic: identify the registration or runtime check needed. Do not remove.
+   - Public API, usage unknown: withhold removal. Refer to the public contract decision.
+5. If Knip output exists, compare its configured entry points, workspaces, ignores,
+   production/test scope and revision with the independent trace. Reconcile discrepancies.
+   Never run automatic cleanup. Follow the shared optional-tool gate.
+
+Retest the affected build and closest reachable path when permitted. Preserve intentional
+unused parameters required by an interface. Report legacy candidates separately from regressions.
+
+## Targeted follow-up
+
+Open only applicable siblings in this directory. Apply the final safety gate before
+recommending removal. No special tools are required.
+
+| Trigger | File |
+|---|---|
+| Last use lost, package boundaries, cyclic or orphaned graph | reachability.md |
+| Ignored return or overwritten result | zombie.md |
+| Evidence comes only from non-production roots | test-only.md |
+| Keys, flags, maintenance notes | configuration.md |
+| UI, routes, store, localization or assets | frontend.md |
+| Services, schemas, data, jobs or migrations | backend.md |
+| Runtime-dependent conclusion or public candidate | runtime.md |
+| Candidate retirement, report or deletion | removal.md |
+
+Use approved, revision-matched diagnostics as independent leads when available.
+Examples include ESLint, Knip, ts-prune, depcheck, Vulture, deptry, Staticcheck,
+Go deadcode, IDE inspections, detekt and .NET analyzers. Check applicable targets and
+exclusions. Follow the shared execution gate. Never install tools for this review.
