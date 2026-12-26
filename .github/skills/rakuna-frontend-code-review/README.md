@@ -19,7 +19,7 @@ If the skill is unavailable, stop and tell me.
 
 Replace `main` with your base branch. To inspect uncommitted work, omit the range. Confirm the session loaded the skill. If discovery fails, check the workspace root and the installed folder name.
 
-## Quick commands · 4.3 RC2
+## Quick commands · 4.3 RC3
 
 A review now checks for omissions when combining specialist reports. A trace shows which affected items still lack evidence, why a blocker survived review, and how the reviewer handled conflicting claims. Component reviews compare the implementation, stories, documentation and test assertions separately. The built-in reviewer roster and parallel defaults are unchanged.
 
@@ -28,6 +28,8 @@ No setup is required. A bare `/rakuna-frontend-code-review` starts a read-only l
 | Request | Result |
 |---|---|
 | `/rakuna-frontend-code-review review parallel` | Explicitly request the default concurrent schedule. |
+| `/rakuna-frontend-code-review review solo` | One reviewer context, no subagents. Reuse evidence across all applicable checks. |
+| `/rakuna-frontend-code-review review solo trace` | Same scope with a private evidence appendix. |
 | `/rakuna-frontend-code-review review sequential` | Request one reviewer at a time for this run. |
 | `/rakuna-frontend-code-review review` | Review local changes without edits |
 | `/rakuna-frontend-code-review review trace` | Include a private per-rule evidence and finding-disposition appendix |
@@ -38,6 +40,8 @@ No setup is required. A bare `/rakuna-frontend-code-review` starts a read-only l
 | `/rakuna-frontend-code-review review only=css,accessibility` | Limit the review to CSS and accessibility, retaining required safeguards |
 | `/rakuna-frontend-code-review configure add=team-naming` | Preview a lasting change and confirm before saving |
 | `/rakuna-frontend-code-review configure list` | Show the full catalog grouped by topic |
+
+Use `solo` for a single context, or `sequential` to allow separate reviewers one at a time. For a linked PR use `review pr <URL> solo`. A check requiring a fresh independent reviewer stays blocked under solo. Schedule choices last one review. Solo can reduce duplicated input, but large reviews can exhaust one context. Check actual usage and coverage before drawing conclusions.
 
 The options are Rakuna's chat conventions. The host passes text to the agent. Use a space between options and commas inside a list. Plain English works too, for example “Review only CSS and accessibility.” You can append review options after a PR URL, separated by a space. A URL query is never a command. Unavailable or unapproved skills require clarification or a reported gap.
 

@@ -49,8 +49,9 @@ each expected row a status from its actual result, including solo work.
    UNVERIFIED. Keep disabled and inapplicable topics outside totals with reasons.
 3. **Recover before reporting.** For each recoverable gap, actually perform
    the missing work using sections 3–5 on the same revisions. Include newly
-   discovered checks. Request only missing scope or evidence. A permitted solo
-   pass suffices unless independence is required. Preserve mode, permissions,
+   discovered checks. Request only missing scope or evidence. For explicit solo, recover only in the current context. Keep any mandatory
+   independent check BLOCKED. Otherwise a permitted local pass suffices unless
+   independence is required. Preserve mode, permissions,
    trust and source checks. Do not repeat a blocked action or relax a constraint.
 4. **Reconcile again.** Merge new findings by root cause. Update each original
    row once, retaining its prior status and new evidence. Repeat steps 1–2. Return to step 3 only for fresh recoverable gaps.

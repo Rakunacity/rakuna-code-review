@@ -12,3 +12,12 @@ for (const bad of [
   sample.replace('END-TRACE',''), sample+'\n'+sample, ''
 ]) assert.throws(()=>check(bad))
 console.log('Trace arithmetic, duplicate, missing, invalid and incomplete cases passed.')
+
+const solo = `TRACE-R2 contexts=1
+solo findings=0/0/0/0/0/0 questions=0/0/0/0/0/0
+END-TRACE`
+assert.equal(check(solo,{solo:true}),1)
+assert.throws(()=>check(sample,{solo:true}), /one solo/)
+assert.throws(()=>check(solo.replace('solo ', 'pass1 '),{solo:true}), /one solo/)
+assert.throws(()=>check(solo.replace('contexts=1','contexts=0'),{solo:true}), /mismatch/)
+console.log('Solo context and alias checks passed.')

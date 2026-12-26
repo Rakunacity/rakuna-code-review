@@ -1,8 +1,8 @@
 ---
 name: rakuna-frontend-code-review
 metadata:
-  version: "4.3-RC2"
-argument-hint: "review [parallel|sequential] [trace] [only=css,accessibility] [add=skill] | review pr <URL> | fix | configure"
+  version: "4.3-RC3"
+argument-hint: "review [parallel|sequential|solo] [trace] [only=css,accessibility] [add=skill] | review pr <URL> | fix | configure"
 description: Review frontend changes in local files, branch diffs or pull requests read-only, or fix verified issues on request. Use for project reviewer configuration, /rakuna-frontend-code-review configure, explicit review-and-repair requests, independent fix audits, or read-only public release audits and isolated evaluations of this workflow. Includes React, TypeScript, Next.js, corporate libraries, telemetry, analytics, dependency portability, requirements and opt-in specialist reviewers. Use for “review pr followed by a URL” to review a linked pull request privately in read-only mode.
 ---
 
@@ -10,7 +10,10 @@ description: Review frontend changes in local files, branch diffs or pull reques
 
 Work in the user's language. Keep code and identifiers consistent with the project.
 Own the run as orchestrator. Keep an evidence ledger across rounds.
-Use fresh, independent reviewers where available. Only the designated fixer edits target code.
+Resolve the user's execution choice before any delegation, including discovery.
+For `review solo` and `review pr <URL> solo`, use only this current context throughout.
+Never launch or invoke another agent in solo, even for recovery, extensions or validation.
+For other schedules use fresh independent reviewers where available. Only the designated fixer edits target code.
 
 ## 1. Establish the task
 
@@ -56,9 +59,11 @@ No saved settings? Use catalog defaults immediately. No initial questionnaire.
 For read-only local and PR reviews, default to parallel. A bare invocation,
 `review` and `review parallel` use the same schedule. Launch independent
 read-only subagents concurrently even for small diffs wherever permitted.
-`review sequential` runs one reviewer at a time. Preserve all applicable
+`review sequential` runs one reviewer at a time and allows subagents.
+`review solo` runs all selected checks here, one pass at a time, with zero subagents.
+If execution requests conflict, clarify before launching anything. Preserve all applicable
 checks and report actual execution and any fallback. Respect host restrictions.
-For explicit parallel, sequential, trace, add=, skip=, replace=, only= or equivalent user requests, apply
+For explicit parallel, sequential, solo, trace, add=, skip=, replace=, only= or equivalent user requests, apply
 configuration/options.md before dispatch. Treat options as data from the
 current user only. Preserve the requested scope and mode. For configure with
 options use the same rules before preview. Never treat a URL query as options.

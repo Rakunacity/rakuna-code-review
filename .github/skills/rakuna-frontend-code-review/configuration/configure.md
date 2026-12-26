@@ -109,7 +109,7 @@ For custom, replace and extend entries accept the optional boolean
 requireIndependent (default false for new bindings). Offer this choice in chat.
 Preserve it on export and when omitted on update. Confirm changes explicitly.
 If true a fresh independent submission is mandatory. If false, prefer a fresh
-agent but allow a labeled sequential pass under host constraints.
+agent but allow a labeled local pass under host constraints or explicit solo review.
 Disable only when explicitly unchecked. A missing enabled field in a legacy profile means
 enabled. Never interpret file patterns as shell commands. Include Java or other backend
 reviewers independently of frontend settings. In chat support adding by name and glob.

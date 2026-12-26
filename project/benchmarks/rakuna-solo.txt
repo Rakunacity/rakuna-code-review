@@ -1,0 +1,29 @@
+/rakuna-frontend-code-review review solo trace
+
+Review main...HEAD in this repository only.
+Repository: <ABSOLUTE_REPOSITORY_PATH>
+Expected skill version: 4.3-RC3
+Expected main: <MAIN_SHA>
+Expected HEAD: <HEAD_SHA>
+
+Verify the loaded skill and use git -C with the specified absolute path.
+Before review report the actual root, branch, main, HEAD, merge base, changed
+file count, working tree status, loaded skill name, version, absolute SKILL.md
+path, active profile, model, reasoning effort, context window and planned
+subagent count. Report unavailable metadata as Unknown. Stop on a missing or
+different repository, unexpected revision, dirty tree or unverifiable skill
+identity, path or version. Do not search for another copy.
+
+Follow the complete installed workflow. Perform all applicable checks in this
+context only. Do not launch subagents, including during recovery.
+Use read-only static inspection of tracked files and Git only. The loaded
+skill and active configuration may be read. Never modify files, install
+packages, execute project code, tests or builds, or access external sources.
+Do not access other sessions, chat history, memory, session stores, saved
+review results or caches. Use only evidence from this run.
+
+Lead the final report with the verdict. Include actual
+reviewer assignments, completion status, total subagents launched, peak
+observed subagent concurrency and any restrictions or fallbacks. Report
+session credits and aggregate token usage only if provided by the host.
+Use Unknown for hidden metrics. Never infer usage from context occupancy.

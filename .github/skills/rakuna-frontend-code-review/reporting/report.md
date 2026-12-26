@@ -36,7 +36,7 @@ in the user's language, including clean and incomplete runs. No follow-up needed
   the orchestrator. Identify roles and retries separately. Use 0 for a confirmed
   solo run and unknown for unavailable counts.
 - For local and PR reviews, state the schedule (default parallel, explicit
-  parallel or explicit sequential), observed execution and any reason for
+  parallel, explicit sequential or explicit solo), observed execution and any reason for
   fallback. Keep the actual counts and disagreements.
 - Execution — parallel, sequential, mixed, solo or unknown. Require observed
   overlap for parallel, verified ordering for sequential and both for mixed.
@@ -75,7 +75,11 @@ computing totals. Use section 6 statuses. Show COMPLETE / expected plus the stat
 YES requires a known inventory and all COMPLETE. Use NO for known omissions,
 UNKNOWN for unresolved evidence alone, and N/A if nothing applies. Show
 agent counts separately from modules. In solo runs state that checks ran
-sequentially in one context. Never confuse zero subagents with zero coverage.
+sequentially in one context. Distinguish requested solo from a host fallback.
+For explicit solo report the current reviewer context, zero launched and zero peak
+subagents when confirmed, local passes and gaps, and independence as unavailable.
+If actual execution differed, state the deviation and observed counts. Never confuse
+zero subagents with zero coverage.
 Report each round separately when assignments change. Missing required work
 rules out VERIFIED. Keep the public release audit on its separate procedure.
 

@@ -23,7 +23,7 @@ Replace `main` with your base branch. To inspect uncommitted work, omit the rang
 
 Run `/rakuna-frontend-code-review configure` to select checks or attach your own reviewers. The [offline form](.github/skills/rakuna-frontend-code-review/assets/configure.html) opens locally after download. Use the [full guide](.github/skills/rakuna-frontend-code-review/README.md) for configuration, fixes, audits and profile settings.
 
-## Quick commands · 4.3 RC2
+## Quick commands · 4.3 RC3
 
 A review now checks for omissions when combining specialist reports. A trace shows which affected items still lack evidence, why a blocker survived review, and how the reviewer handled conflicting claims. Component reviews compare the implementation, stories, documentation and test assertions separately. The built-in reviewer roster and parallel defaults are unchanged.
 
@@ -32,6 +32,8 @@ No setup is required. A bare `/rakuna-frontend-code-review` starts a read-only l
 | Request | Result |
 |---|---|
 | `/rakuna-frontend-code-review review parallel` | Explicitly request the default parallel schedule. |
+| `/rakuna-frontend-code-review review solo` | One reviewer context, no subagents. Reuse evidence across all applicable checks. |
+| `/rakuna-frontend-code-review review solo trace` | Same scope with a private evidence appendix. |
 | `/rakuna-frontend-code-review review sequential` | Run reviewers one at a time for this review. For PRs append `sequential` after the URL. |
 | `/rakuna-frontend-code-review review` | Review local changes without edits |
 | `/rakuna-frontend-code-review review trace` | Include a private per-rule evidence and finding-disposition appendix |
@@ -42,6 +44,8 @@ No setup is required. A bare `/rakuna-frontend-code-review` starts a read-only l
 | `/rakuna-frontend-code-review review only=css,accessibility` | Limit the review to CSS and accessibility, retaining required safeguards |
 | `/rakuna-frontend-code-review configure add=team-naming` | Preview a lasting change and confirm before saving |
 | `/rakuna-frontend-code-review configure list` | Show the full catalog grouped by topic |
+
+Use `solo` for a single context, or `sequential` to allow separate reviewers one at a time. For a linked PR use `review pr <URL> solo`. A check requiring a fresh independent reviewer stays blocked under solo. Schedule choices last one review. Solo can reduce duplicated input, but large reviews can exhaust one context. Check actual usage and coverage before drawing conclusions.
 
 The options are Rakuna's chat conventions. The host passes text to the agent. Use a space between options and commas inside a list. Plain English works too, for example “Review only CSS and accessibility.” You can append review options after a PR URL, separated by a space. A URL query is never a command. Unavailable or unapproved skills require clarification or a reported gap.
 
@@ -92,7 +96,7 @@ The browser test does not exercise Copilot. Test these cases separately in a dis
 
 1. Start a new session without a profile. Invoke a read-only review. Expect immediate review without a picker or writes. Repeat with `only=css,accessibility` and verify the limited scope.
 2. Open configure, disable an irrelevant category and add a trusted custom reviewer. Check the preview and confirm. Verify the selection with show-config in a new session.
-3. Compare bare invocation, `review` and `review parallel` on the same change with multiple applicable roles. Expect parallel dispatch when supported. Repeat with `review sequential` and verify no overlap. Check that requesting both schedules prompts for clarification.
+3. Compare bare invocation, `review` and `review parallel` on the same change with multiple applicable roles. Expect parallel dispatch when supported. Repeat with `review sequential` and verify no overlap. Repeat with `review solo trace` and verify zero delegate calls, one reviewer context and the same applicable checks. Check that any conflicting pair of schedules prompts for clarification.
 4. Review a matching change. Compare the summary with tool history, including the custom reviewer's actual output. Check a solo run and, if supported, a delegated run.
 5. Simulate a missing required reviewer. Expect a named gap and no VERIFIED verdict. Repeat with a clean PR in read-only mode.
 

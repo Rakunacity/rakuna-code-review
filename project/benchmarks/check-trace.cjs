@@ -1,6 +1,6 @@
 // Offline arithmetic only. Never execute commands or resolve paths from a review.
 const fs = require('node:fs')
-function checkTrace(text) {
+function checkTrace(text, { solo = false } = {}) {
   const lines = text.split(/\r?\n/).map(s=>s.trim())
   const starts = lines.filter(line=>line.startsWith('TRACE-R2 '))
   if (starts.length !== 1) throw Error('Expected one TRACE-R2 section')
@@ -22,11 +22,14 @@ function checkTrace(text) {
     }
   }
   if (seen.size !== Number(count[1])) throw Error('Context count mismatch')
+  if (solo && (seen.size !== 1 || !seen.has('solo'))) throw Error('Expected one solo reviewer context')
   return seen.size
 }
 if (require.main === module) {
   try {
-    const contexts = checkTrace(fs.readFileSync(0,'utf8'))
+    const args = process.argv.slice(2)
+    if (args.length > 1 || (args.length && args[0] !== '--solo')) throw Error('Expected optional --solo')
+    const contexts = checkTrace(fs.readFileSync(0,'utf8'), {solo: args[0] === '--solo'})
     console.log('Counts balance for '+contexts+' reported contexts. Evidence and execution remain unchecked.')
   } catch (error) {
     console.error(error.message)

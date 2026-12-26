@@ -1,5 +1,32 @@
 ## 4. Plan checks and dispatch
 
+### Solo execution
+
+For explicit solo, enforce a single current reviewer context throughout. This choice
+overrides every preference for separate reviewers below. Do not spawn, delegate,
+use agent-backed exploration, or ask another session to run a check. Normal permitted
+file and Git tools remain available. Do not fall back to delegation on a large diff.
+
+1. Use normal discovery, selection, source checks and exclusions. Use the ownership
+   table as a checklist of applicable passes. Do not simulate separate people.
+2. Keep one in-memory inventory of revisions, paths, sources, and evidence references.
+   Work through the selected roles in table order. Load each selected guide and its
+   triggered subguides when needed. Reuse exact observations across modules on the
+   same snapshot. Re-read narrowly if evidence is missing, stale or lost to compaction.
+   Record distinct rule and candidate outcomes against the shared evidence. Avoid
+   generating separate role reports or copying the full diff into each pass.
+3. Apply approved extensions locally only when their instructions and permissions
+   allow this. For mandatory independence, including requireIndependent=true, or
+   a delegate-only binding, mark the affected assignment BLOCKED and continue other
+   checks. Do not substitute a replaced built-in. A preference for independence alone
+   permits a local pass. Never count local work as independent verification.
+4. Reconcile cross-module gaps and challenge findings in this context under section 6.
+   Keep recovery local. When context limits prevent finishing, report remaining IDs
+   and paths with their actual status. Use the normal verdict rules and one report.
+   Record zero subagents when confirmed, one reviewer context, actual pass coverage
+   and no independent votes. If a delegate ran, disclose the violation and actual counts.
+
+
 Apply testPolicy across reviewers, fixes and audits. Default "standard" respects
 existing scope and trust limits. Under "explicit", require a direct user request
 for each action type (running tests or changing tests, fixtures, snapshots or test
@@ -37,7 +64,7 @@ Before dispatch, assess browser-css impact even with zero stylesheet changes.
 Trace stylesheet edits, import order, component graph, DOM ancestry, class or attribute
 changes, portals, themes, design system updates, lazy loading, build config and host/remote
 mount order. Include indirect consumers. Skip unrelated logic in auto mode.
-For selected built-in browser-css, assign a separate read-only CSS reviewer when supported.
+For selected built-in browser-css outside solo, assign a separate read-only CSS reviewer when supported.
 Otherwise disclose a sequential pass. Respect off and replace. Extend runs separately.
 Inherit mode restrictions. Reassess on each repair. Only the selected built-in CSS reviewer opens reviewers/css/index.md first.
 
@@ -48,7 +75,7 @@ preload inactive bodies. The offline form and README are user resources, outside
 Run the full applicable set initially. Bound parallelism by host capacity and available context.
 
 Before reading reviewer conclusions, inventory affected items from the specified revisions. Use changed exports, removals, changed behavior and supported entry points to find affected unchanged consumers within allowed scope. For replacements include both paths. For each applicable topic, pass its neutral list of paths/symbols to its assigned reviewer. Reviewers extend it when they discover other affected items. Do not pass diagnoses.
-For selected built-ins, Testing owns story reachability, docs and assertions, Frontend owns runtime states, Dead code owns retention paths, and Design system owns version-specific recommendations. Cross-check their results after independent returns. Include testing when a changed component has unchanged stories or tests, and dead-code when an old caller disappears even without deletions. Respect scope filters, replacements and exclusions.
+For selected built-ins, Testing owns story reachability, docs and assertions, Frontend owns runtime states, Dead code owns retention paths, and Design system owns version-specific recommendations. Cross-check their results after the selected passes finish. Include testing when a changed component has unchanged stories or tests, and dead-code when an old caller disappears even without deletions. Respect scope filters, replacements and exclusions.
 
 Start an in-memory checklist keyed by round and assignment. Account for all
 catalog IDs using metadata only, plus mandatory checks and requested or matching
@@ -80,7 +107,9 @@ to configuration/catalog.md. A group describes expertise, not a required process
 | Telemetry | 27 |
 | Dependencies | 28 |
 
-For read-only local and PR reviews, use parallel unless sequential was requested.
+In solo, perform the listed passes locally and go directly to the shared evidence
+duties below. Skip the following delegation instructions.
+For other read-only local and PR reviews, use parallel unless sequential was requested.
 In sequential mode wait for each reviewer to finish before starting another.
 Keep fresh contexts where required. In parallel mode, launch fresh read-only subagents for the
 applicable roles even when the diff fits in one read, subject to host rules.
@@ -91,7 +120,7 @@ fallbacks below. The parallel option alone does not require strict independence
 or override a binding that does. Never create extra roles to inflate counts.
 
 Prefer fresh reviewers for distinct roles and each approved custom skill.
-Unless sequential was requested, dispatch all ready independent roles up to
+In parallel mode dispatch all ready independent roles up to
 available capacity before waiting for results. If concurrency is limited, queue
 remaining roles as slots free up. Serial launches in fresh contexts still
 allow independence. Never bypass a host limit by splitting a prohibited task.
@@ -104,6 +133,8 @@ requireIndependent=true or explicit user or host requirement makes it mandatory.
 If unavailable, mark the independent assignment BLOCKED and report any permitted
 local analysis separately. Never count it as an independent review. A fix audit
 always requires independence from the writer for verification.
+
+### Shared evidence duties
 
 Apply these duties directly when working solo. Use the same record format for
 delegates. Give each reviewer the frozen scope, task intent and relevant evidence:
