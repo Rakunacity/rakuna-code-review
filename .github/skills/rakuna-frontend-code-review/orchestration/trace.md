@@ -8,7 +8,7 @@ Before review record the actual loaded skill identity, version and location when
 
 For every selected built-in module with rule IDs, derive the expected rule list from the actual guides; never infer IDs from a prior version. For a module without explicit IDs record its operative criteria separately. Record actual guide locator and rule ID, candidate inventory, applied source decision (when relevant), observation tied to exact project path/line/symbol, result and original finding references. Return concrete evidence for CLEAN and NOT APPLICABLE too. If a rule covers multiple candidates, name them or a verifiable common selector, and separate exceptions and unexamined items. The orchestrator also records SRC-01 through SRC-05 as applicable and reconciles questions from delegates.
 
-Each rule/candidate outcome is FOUND, CLEAN, NOT APPLICABLE, PARTIAL, UNVERIFIED, SKIPPED or BLOCKED. A FOUND result references a validated finding or a question with evidence; an unresolved source question remains an unresolved verification gap. A module is COMPLETE only if all applicable candidate checks are supported and no material gaps remain. A guide token, repeated conclusion, unsupported claim or aggregate count cannot substitute for observations.
+Each rule/candidate outcome is FOUND, CLEAN, NOT APPLICABLE, PARTIAL, UNVERIFIED, SKIPPED or BLOCKED. FOUND requires a validated finding. Use CLEAN with an information reference for a demonstrated compatible change. For an unanswered material question use PARTIAL, BLOCKED or UNVERIFIED and link the question. If a separate fact is confirmed, record it on its own row. A module is COMPLETE only if all applicable candidate checks are supported and no material gaps remain. A guide token, repeated conclusion, unsupported claim or aggregate count cannot substitute for observations.
 
 ## Consolidation audit
 
@@ -26,3 +26,17 @@ After the ordinary report include a compact separate appendix titled "Review tra
 These are agent-reported records, not a cryptographic proof. The rule ID and guide location help correlate tool history with application evidence. Never fabricate source locations, markers, reads, timing, model, token usage, costs or agent results. Do not truncate unresolved items silently. If output limits prevent the complete appendix, identify what is missing and make the remaining trace available on request in the same session. Do not claim a complete trace while records are missing.
 
 For a retrospective request use only existing in-session evidence, including actual original reviewer returns if still accessible. Do not reconstruct missing records, reread project code, start new reviewers or alter the prior review. Say what evidence is no longer available.
+
+## Reconciliation at handoff
+
+Show a compact table per reviewer with separate finding and question totals. For each partition, received = accepted + merged + rejected + outside scope + unverified. Count each original ID once. Split a mixed claim into child IDs before counting and show the parent-to-child mapping separately. A link to multiple final numbers never creates more votes. Record answered questions as accepted with a decision reference, duplicate questions as merged with the controlling question ID. Cite counterevidence for rejections and a scope reason for exclusions.
+
+For every blocker reference the actual disproof checked and why it failed. Show recovered omissions and unresolved contradictions. Compare expected versus accounted candidate checks separately from the disposition totals. Compact ranges require an unambiguous mapping. If source records, counts or mappings are unavailable, use Unknown for affected totals, identify missing IDs where known and mark the trace INCOMPLETE. Never manufacture counts from the final report or call a correction a merge solely to balance totals.
+
+Use a single fenced text block with this exact first line in the private appendix. Use one line per actual reviewer context (including solo passes with original findings), no spaces within fields. Use stable aliases and give the context count independently from the launch log. Supply numeric counts or Unknown. Use the same disposition order for both lists. Keep the evidence mapping above. Do not execute a checker during review.
+
+```text
+TRACE-R2 contexts=<count>
+<alias> findings=<received>/<accepted>/<merged>/<rejected>/<outside>/<unverified> questions=<received>/<accepted>/<merged>/<rejected>/<outside>/<unverified>
+END-TRACE
+```

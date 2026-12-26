@@ -17,12 +17,19 @@ Merge duplicates by root cause and affected behavior, retaining reviewer attribu
 the task contract and verified evidence. Escalate genuine policy conflicts without guessing.
 A reviewer vote alone never establishes correctness.
 
+### Challenge and reconcile before numbering
+
+1. Compare the initial item inventory plus discoveries with the union of observations. For each uncovered item identify its owner and recover it below. In particular, join component and operation results by actual consumer and state across implementation, story, docs and test. One passing column cannot fill a missing column. Compare retired surfaces against retained shared code and public aliases. Use only rows within selected scope.
+2. Split compound claims before merging. Match trigger, affected surface, mechanism, consequence and remedy. Preserve every distinct affected path, state, field or supported consumer in the final text or a linked row. An implementation defect, a misleading public example and an ineffective test can require separate actions. Test the consolidated text against the original evidence: could a reader locate each affected item and verify its fix? Restore lost details or split the finding.
+3. For every proposed BLOCKING result recheck the cited path and contract yourself. Look for the closest disproof (guard, alternate caller, scope boundary, alias, applicable exception or different effective version). Record the observation that decides severity. If a source conflict alone determines harm, retain a question and withhold that verdict. An independent demonstrated risk can stand. Keep accepted compatible migrations in a separate information list even when no action is needed.
+4. If the original mechanism was false, reject that claim with counterevidence. Give a corrected, independently established cause its own attribution and link back to the rejected ID. Never count it as a confirming vote. Resolve every contradiction between a clean claim and an adverse one, or mark the affected check UNVERIFIED. Never target a specific rejection rate.
+
 ### Reconcile coverage before deciding the verdict
 
 Use the checklist before accepting findings, editing or reporting. First assign
 each expected row a status from its actual result, including solo work.
 
-- COMPLETE — all applicable items have traceable checks and results.
+- COMPLETE — all applicable items have traceable checks and results. Judge against the requested scope. A static check can finish with source evidence. Record unobserved runtime behavior separately. When a conclusion actually depends on unavailable runtime or policy evidence, keep that item unresolved.
 - PARTIAL — only a subset was assessed. Identify the remainder.
 - SKIPPED — selected but omitted. Explain why.
 - BLOCKED — a missing prerequisite prevented the required check.

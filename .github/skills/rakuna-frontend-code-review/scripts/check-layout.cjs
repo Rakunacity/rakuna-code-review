@@ -81,24 +81,26 @@ for (const key of visited) {
   }
 }
 for (const [prefix,key,min] of [
-  ['REQ','reviewers/core/requirements.md',5],
-  ['SRC','knowledge/sources.md',5],
+  ['REQ','reviewers/core/requirements.md',6],
+  ['SRC','knowledge/sources.md',6],
   ['ERR','reviewers/core/errors.md',4],
   ['CON','reviewers/core/concurrency.md',4],
-  ['ASYNC','reviewers/frontend/async-ui.md',5],
-  ['DS','reviewers/frontend/design-system.md',6],
-  ['STORY','reviewers/frontend/testing.md',5],
-  ['CSS','reviewers/css/cascade.md',3],
+  ['ASYNC','reviewers/frontend/async-ui.md',6],
+  ['DS','reviewers/frontend/design-system.md',7],
+  ['STORY','reviewers/frontend/testing.md',7],
+  ['CSS','reviewers/css/cascade.md',4],
   ['A11Y','reviewers/accessibility/index.md',3],
-  ['DEAD','reviewers/dead-code/index.md',4],
-  ['NAME','reviewers/naming/index.md',3],
-  ['API','reviewers/public-api/index.md',3],
+  ['DEAD','reviewers/dead-code/index.md',6],
+  ['NAME','reviewers/naming/index.md',4],
+  ['API','reviewers/public-api/index.md',4],
   ['COMMENT','reviewers/comments/index.md',2],
-  ['TEL','reviewers/telemetry/index.md',11],
-  ['DEP','reviewers/dependencies/index.md',6],
+  ['TEL','reviewers/telemetry/index.md',12],
+  ['DEP','reviewers/dependencies/index.md',7],
 ]) {
-  const ids=[...rules].filter(([id,file])=>id.startsWith(prefix+'-') && file===key)
-  assert(ids.length>=min,'Missing concrete rules: '+prefix)
+  for (let i = 1; i <= min; ++i) {
+    const id = prefix+'-'+String(i).padStart(2,'0')
+    assert.equal(rules.get(id),key,'Missing or misrouted rule: '+id)
+  }
 }
 assert(rows.some(r=>r[1]==='telemetry'&&r[4]==='reviewers/telemetry/index.md'))
 assert(rows.some(r=>r[1]==='dependencies'&&r[4]==='reviewers/dependencies/index.md'))

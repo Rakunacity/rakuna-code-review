@@ -121,3 +121,7 @@ even when severity icons are present. With no findings, state that plainly. Leav
 **2)** 🟡 MINOR — …
 
 **3)** 🔵 ADVISORY (naming) — …
+
+## Final evidence check
+
+Use repository-relative paths that distinguish same-named files. Define a path alias once if needed. For grouped findings name each distinct affected item and its consequence. Keep confirmed blockers separate from unanswered policy questions, and label compatible public changes as information outside the defect count. Count verification gaps and pre-existing issues separately. When the report is long, shorten repeated explanations before removing evidence. State any missing coverage or incomplete trace plainly.

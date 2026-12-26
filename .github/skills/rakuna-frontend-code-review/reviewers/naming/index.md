@@ -49,3 +49,5 @@ for top issues with a specific reason and safe alternative or question. Never po
 - **NAME-03 — Contract and consistency.** Check project-established naming conventions (including callback prop versus local handler naming) from actual comparable declarations. Keep server keys, published names and necessary pass-through terms protected; offer a compatible alias or scoped local improvement only when justified. Do not attribute a convention to a linter without evidence.
 
 Tag demonstrated naming-quality concerns with 👺 in addition to the severity and naming category in the private report. Preserve the actual contract separately from any proposed semantic improvement.
+
+- **NAME-04 — Semantic evidence in the final report.** For a domain mismatch retain the distinguishing field names or units, one operation proving what the object represents, and its path through affected layers. Contrast any legitimate meaning of the same term. Do not include real values. Separately check new local aliases against comparable callers. If meaning is preserved, report only evidenced maintenance friction as advice. Keep wire and public names intact.

@@ -19,7 +19,9 @@ If the skill is unavailable, stop and tell me.
 
 Replace `main` with your base branch. To inspect uncommitted work, omit the range. Confirm the session loaded the skill. If discovery fails, check the workspace root and the installed folder name.
 
-## Quick commands · 4.3 RC1
+## Quick commands · 4.3 RC2
+
+A review now checks for omissions when combining specialist reports. A trace shows which affected items still lack evidence, why a blocker survived review, and how the reviewer handled conflicting claims. Component reviews compare the implementation, stories, documentation and test assertions separately. The built-in reviewer roster and parallel defaults are unchanged.
 
 No setup is required. A bare `/rakuna-frontend-code-review` starts a read-only local review with parallel scheduling by default, subject to the host. Eight core checks are enabled by default. Other checks follow the affected code and its consumers. A saved project profile can override these defaults.
 

@@ -1,7 +1,7 @@
 ---
 name: rakuna-frontend-code-review
 metadata:
-  version: "4.3-RC1"
+  version: "4.3-RC2"
 argument-hint: "review [parallel|sequential] [trace] [only=css,accessibility] [add=skill] | review pr <URL> | fix | configure"
 description: Review frontend changes in local files, branch diffs or pull requests read-only, or fix verified issues on request. Use for project reviewer configuration, /rakuna-frontend-code-review configure, explicit review-and-repair requests, independent fix audits, or read-only public release audits and isolated evaluations of this workflow. Includes React, TypeScript, Next.js, corporate libraries, telemetry, analytics, dependency portability, requirements and opt-in specialist reviewers. Use for “review pr followed by a URL” to review a linked pull request privately in read-only mode.
 ---
@@ -68,6 +68,7 @@ Use this checklist in memory for each review round, including solo reviews.
 - [ ] Record each per-rule and per-candidate result as it arrives. Keep missing work unchecked. Retain original reviewer evidence and a disposition for every returned finding. For trace, expose these records in the private appendix.
 - [ ] Recheck selection against actual changes, then recover missing work
       under section 6 before edits or the final report. Reconcile again.
+- [ ] Before numbering, reconcile the affected items against the evidence and challenge each proposed blocker. Apply the validation rules to every merge, including solo reviews. Preserve compatible API changes and unanswered source decisions separately.
 - [ ] Verify finding numbers, coverage totals and the delegation reason.
 Complete solo coverage is valid for ordinary reviews unless independence is required.
 
