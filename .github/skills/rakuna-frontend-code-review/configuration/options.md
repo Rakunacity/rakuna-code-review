@@ -8,11 +8,17 @@ for browser-css. Resolve equivalent unambiguous natural language the same way.
 
 | Example | Effect |
 |---|---|
-| `parallel` | One-run scheduling request for read-only review. Use after review or after a PR URL. Combine with other options. Never change scope, permissions or saved settings. |
+| `parallel` | Explicitly request the default concurrent schedule for read-only reviews. |
+| `sequential` | Run one reviewer at a time, waiting for each to finish before launching the next. |
 | `only=css,accessibility` | Restrict a read-only local or PR review to these categories and their bindings. Label the result focused and list the scope. Never imply whole-change clearance. |
 | `add=team-naming,team-ui` | Include these extra reviewers alongside normal checks. Match approved standalone IDs first, otherwise resolve exact external skill names. |
 | `skip=naming,comments` | Exclude those optional categories and their bindings, or a named optional standalone ID. Record requested exclusions. |
 | `replace=naming:team-naming` | Substitute the named external reviewer for the category. Preserve mandatory safeguards. |
+
+Use either scheduling option after review or after a PR URL for this run only.
+If neither is given, use parallel for local and PR reviews. If both are given,
+ask which schedule to use before dispatch. Scheduling never changes scope,
+permissions, independence requirements, saved settings or repair and audit modes.
 
 Start with the resolved profile. Apply only, skip, replace, then add. For only,
 select explicit categories even if auto would skip them. Honor off and approved

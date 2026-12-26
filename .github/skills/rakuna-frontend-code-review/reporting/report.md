@@ -35,8 +35,9 @@ in the user's language, including clean and incomplete runs. No follow-up needed
 - Agents — distinct subagents launched, completed, failed and pending. Exclude
   the orchestrator. Identify roles and retries separately. Use 0 for a confirmed
   solo run and unknown for unavailable counts.
-- For an explicit parallel request, distinguish requested from observed
-  execution and explain any fallback. Keep the actual counts and disagreements.
+- For local and PR reviews, state the schedule (default parallel, explicit
+  parallel or explicit sequential), observed execution and any reason for
+  fallback. Keep the actual counts and disagreements.
 - Execution — parallel, sequential, mixed, solo or unknown. Require observed
   overlap for parallel, verified ordering for sequential and both for mixed.
   A background batch alone proves dispatch only. With zero subagents always

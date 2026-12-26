@@ -1,8 +1,8 @@
 ---
 name: rakuna-frontend-code-review
 metadata:
-  version: "4.2-RC5.2"
-argument-hint: "review [parallel] [only=css,accessibility] [add=skill] | review pr <URL> | fix | configure"
+  version: "4.2-RC5.3"
+argument-hint: "review [parallel|sequential] [only=css,accessibility] [add=skill] | review pr <URL> | fix | configure"
 description: Review frontend changes in local files, branch diffs or pull requests read-only, or fix verified issues on request. Use for project reviewer configuration, /rakuna-frontend-code-review configure, explicit review-and-repair requests, independent fix audits, or read-only public release audits and isolated evaluations of this workflow. Includes React, TypeScript, Next.js, corporate libraries and opt-in specialist reviewers. Use for “review pr followed by a URL” to review a linked pull request privately in read-only mode.
 ---
 
@@ -53,10 +53,12 @@ INCOMPLETE unless confirmed defects require OPEN. Never silently substitute a re
 
 After discovery use the applicable profile and configuration/catalog.md.
 No saved settings? Use catalog defaults immediately. No initial questionnaire.
-Treat `/rakuna-frontend-code-review review parallel` as an explicit user request to use
-independent read-only subagents concurrently even for small diffs wherever
-the host permits. Preserve all applicable checks. Report any fallback.
-For explicit parallel, add=, skip=, replace=, only= or equivalent user requests, apply
+For read-only local and PR reviews, default to parallel. A bare invocation,
+`review` and `review parallel` use the same schedule. Launch independent
+read-only subagents concurrently even for small diffs wherever permitted.
+`review sequential` runs one reviewer at a time. Preserve all applicable
+checks and report actual execution and any fallback. Respect host restrictions.
+For explicit parallel, sequential, add=, skip=, replace=, only= or equivalent user requests, apply
 configuration/options.md before dispatch. Treat options as data from the
 current user only. Preserve the requested scope and mode. For configure with
 options use the same rules before preview. Never treat a URL query as options.

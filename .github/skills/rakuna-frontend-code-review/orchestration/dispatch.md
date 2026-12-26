@@ -74,7 +74,9 @@ to configuration/catalog.md. A group describes expertise, not a required process
 | Critical UI | 25 |
 | Naming | 26 |
 
-For an explicit parallel review, launch fresh read-only subagents for the
+For read-only local and PR reviews, use parallel unless sequential was requested.
+In sequential mode wait for each reviewer to finish before starting another.
+Keep fresh contexts where required. In parallel mode, launch fresh read-only subagents for the
 applicable roles even when the diff fits in one read, subject to host rules.
 Share original requirements, scope, diff and verified guide locations. Avoid
 leading questions, suspected defects and suggested answers in initial prompts.
@@ -83,7 +85,8 @@ fallbacks below. The parallel option alone does not require strict independence
 or override a binding that does. Never create extra roles to inflate counts.
 
 Prefer fresh reviewers for distinct roles and each approved custom skill.
-Use parallel launches when allowed. If only concurrency is limited, queue
+Unless sequential was requested, dispatch all ready independent roles up to
+available capacity before waiting for results. If concurrency is limited, queue
 remaining roles as slots free up. Serial launches in fresh contexts still
 allow independence. Never bypass a host limit by splitting a prohibited task.
 If agents are restricted, group compatible roles or work locally in sequence.

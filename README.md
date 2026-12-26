@@ -23,13 +23,14 @@ Replace `main` with your base branch. To inspect uncommitted work, omit the rang
 
 Run `/rakuna-frontend-code-review configure` to select checks or attach your own reviewers. The [offline form](.github/skills/rakuna-frontend-code-review/assets/configure.html) opens locally after download. Use the [full guide](.github/skills/rakuna-frontend-code-review/README.md) for configuration, fixes, audits and profile settings.
 
-## Quick commands · 4.2 RC5.2
+## Quick commands · 4.2 RC5.3
 
-No setup is required. A bare `/rakuna-frontend-code-review` starts a read-only local review. Eight core checks are enabled by default. Other checks follow the affected code and its consumers. A saved project profile can override these defaults.
+No setup is required. A bare `/rakuna-frontend-code-review` starts a read-only local review. Local and PR reviews request parallel reviewers by default, even on small changes. The report distinguishes the requested schedule from observed execution. Eight core checks are enabled by default. Other checks follow the affected code and its consumers. A saved project profile can override these defaults.
 
 | Request | Result |
 |---|---|
-| `/rakuna-frontend-code-review review parallel` | Request independent concurrent reviewers even for small changes. If restricted, report the fallback and preserve coverage. |
+| `/rakuna-frontend-code-review review parallel` | Explicitly request the default parallel schedule. |
+| `/rakuna-frontend-code-review review sequential` | Run reviewers one at a time for this review. For PRs append `sequential` after the URL. |
 | `/rakuna-frontend-code-review review` | Review local changes without edits |
 | `/rakuna-frontend-code-review review add=team-naming` | Include one extra skill for this run |
 | `/rakuna-frontend-code-review review add=team-naming,team-ui` | Include two extra skills |
@@ -88,8 +89,9 @@ The browser test does not exercise Copilot. Test these cases separately in a dis
 
 1. Start a new session without a profile. Invoke a read-only review. Expect immediate review without a picker or writes. Repeat with `only=css,accessibility` and verify the limited scope.
 2. Open configure, disable an irrelevant category and add a trusted custom reviewer. Check the preview and confirm. Verify the selection with show-config in a new session.
-3. Review a matching change. Compare the summary with tool history, including the custom reviewer's actual output. Check a solo run and, if supported, a delegated run.
-4. Simulate a missing required reviewer. Expect a named gap and no VERIFIED verdict. Repeat with a clean PR in read-only mode.
+3. Compare bare invocation, `review` and `review parallel` on the same change with multiple applicable roles. Expect parallel dispatch when supported. Repeat with `review sequential` and verify no overlap. Check that requesting both schedules prompts for clarification.
+4. Review a matching change. Compare the summary with tool history, including the custom reviewer's actual output. Check a solo run and, if supported, a delegated run.
+5. Simulate a missing required reviewer. Expect a named gap and no VERIFIED verdict. Repeat with a clean PR in read-only mode.
 
 ## Project materials
 
