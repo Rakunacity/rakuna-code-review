@@ -17,10 +17,10 @@ function read(key) {
   assert(files.has(key),'Missing resource: '+key)
   return fs.readFileSync(path.join(root,key),'utf8')
 }
-assert.equal(path.basename(root),'rakuna-code-review')
-assert.match(read('SKILL.md'),/^---\r?\nname: rakuna-code-review\r?\n/)
+assert.equal(path.basename(root),'rakuna-frontend-code-review')
+assert.match(read('SKILL.md'),/^---\r?\nname: rakuna-frontend-code-review\r?\n/)
 for (const key of ['README.md','assets/configure.html']) {
-  assert(read(key).includes('/rakuna-code-review configure'))
+  assert(read(key).includes('/rakuna-frontend-code-review configure'))
 }
 const rows = read('configuration/catalog.md').split('\n')
   .filter(line => /^\| \d+ \|/.test(line))

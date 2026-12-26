@@ -7,7 +7,7 @@ with sync_playwright() as pw:
  p.set_default_timeout(3000)
  errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)))
- p.goto(Path('.github/skills/rakuna-code-review/assets/configure.html').resolve().as_uri())
+ p.goto(Path('.github/skills/rakuna-frontend-code-review/assets/configure.html').resolve().as_uri())
  assert p.locator('main article').count()==26
  assert not p.is_checked('#nextjs') and p.locator('main strong').count()>0
  p.select_option('#accessibility >> xpath=ancestor::article/select','replace')
@@ -27,7 +27,7 @@ with sync_playwright() as pw:
  p.click('#prepare')
  cmd=p.input_value('#command')
  prefix,data=cmd.split('\n',1)
- assert prefix=='/rakuna-code-review configure import'
+ assert prefix=='/rakuna-frontend-code-review configure import'
  obj=json.loads(data)
  assert obj['custom'][0]['when']==['**/*.java']
  assert obj['checks']['accessibility']['mode']=='replace' and obj['checks']['naming']['mode']=='extend'

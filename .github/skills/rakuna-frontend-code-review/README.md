@@ -1,16 +1,18 @@
 > **Experimental - in progress**
 > Review findings and coverage claims before relying on them. Parallel execution depends on the host.
 
-# Rakuna Code Review
+# Rakuna Frontend Code Review
 
-Review local changes or a linked pull request. Request fixes separately to run a repair cycle with a follow-up audit. The agent selects relevant checks from 26 built-in reviewers. Parallel execution depends on the host.
+Review frontend changes in React, TypeScript and Next.js projects. Check component behavior, accessibility, CSS, design system usage and public APIs across local changes or a linked pull request. Request fixes separately to run a repair cycle with a follow-up audit. The agent selects relevant checks from 26 built-in reviewers. Parallel execution depends on the host.
 
 ## Install and try it
 
-Copy the entire `.github/skills/rakuna-code-review/` folder into the same location in your project. Preserve any existing customizations. Open the project root in a fresh agent session and try the following request.
+Upgrading from `rakuna-code-review`? Back up local customizations, replace the old skill folder with `rakuna-frontend-code-review` and use the new slash command below. Existing project profiles keep their original location.
+
+Copy the entire `.github/skills/rakuna-frontend-code-review/` folder into the same location in your project. Preserve any existing customizations. Open the project root in a fresh agent session and try the following request.
 
 ```text
-/rakuna-code-review review
+/rakuna-frontend-code-review review
 Review main...HEAD for regressions only. Use static inspection.
 If the skill is unavailable, stop and tell me.
 ```
@@ -19,23 +21,23 @@ Replace `main` with your base branch. To inspect uncommitted work, omit the rang
 
 ## Quick commands · 4.2 RC5.2
 
-No setup is required. A bare `/rakuna-code-review` starts a read-only local review. Eight core checks are enabled by default. Other checks follow the affected code and its consumers. A saved project profile can override these defaults.
+No setup is required. A bare `/rakuna-frontend-code-review` starts a read-only local review. Eight core checks are enabled by default. Other checks follow the affected code and its consumers. A saved project profile can override these defaults.
 
 | Request | Result |
 |---|---|
-| `/rakuna-code-review review parallel` | Request independent concurrent reviewers even for small changes. If restricted, report the fallback and preserve coverage. |
-| `/rakuna-code-review review` | Review local changes without edits |
-| `/rakuna-code-review review add=team-naming` | Include one extra skill for this run |
-| `/rakuna-code-review review add=team-naming,team-ui` | Include two extra skills |
-| `/rakuna-code-review review skip=naming` | Omit optional naming checks this time |
-| `/rakuna-code-review review replace=naming:team-naming` | Use your naming skill instead of the built-in check |
-| `/rakuna-code-review review only=css,accessibility` | Limit the review to CSS and accessibility, retaining required safeguards |
-| `/rakuna-code-review configure add=team-naming` | Preview a lasting change and confirm before saving |
-| `/rakuna-code-review configure list` | Show the full catalog grouped by topic |
+| `/rakuna-frontend-code-review review parallel` | Request independent concurrent reviewers even for small changes. If restricted, report the fallback and preserve coverage. |
+| `/rakuna-frontend-code-review review` | Review local changes without edits |
+| `/rakuna-frontend-code-review review add=team-naming` | Include one extra skill for this run |
+| `/rakuna-frontend-code-review review add=team-naming,team-ui` | Include two extra skills |
+| `/rakuna-frontend-code-review review skip=naming` | Omit optional naming checks this time |
+| `/rakuna-frontend-code-review review replace=naming:team-naming` | Use your naming skill instead of the built-in check |
+| `/rakuna-frontend-code-review review only=css,accessibility` | Limit the review to CSS and accessibility, retaining required safeguards |
+| `/rakuna-frontend-code-review configure add=team-naming` | Preview a lasting change and confirm before saving |
+| `/rakuna-frontend-code-review configure list` | Show the full catalog grouped by topic |
 
 The options are Rakuna's chat conventions. The host passes text to the agent. Use a space between options and commas inside a list. Plain English works too, for example “Review only CSS and accessibility.” You can append review options after a PR URL, separated by a space. A URL query is never a command. Unavailable or unapproved skills require clarification or a reported gap.
 
-For graphical editing, request `/rakuna-code-review configure export`, load the JSON in the offline form and choose **Prepare Copilot message**. The form starts with an example. Review the preview before saving. Ordinary runs never save one-time options.
+For graphical editing, request `/rakuna-frontend-code-review configure export`, load the JSON in the offline form and choose **Prepare Copilot message**. The form starts with an example. Review the preview before saving. Ordinary runs never save one-time options.
 
 Before reporting, the reviewer compares the plan with the actual changes, then checks each result against its scope. It retries missing work once per assignment within at most two recovery passes per round. The summary identifies recovered and unresolved checks. Intentional exclusions stay excluded. These are instructions for the agent, so an execution log remains useful for verification.
 
@@ -64,7 +66,7 @@ review pr https://github.com/owner/repository/pull/123
 This is a natural-language trigger. If the client does not select the skill automatically, explicitly invoke it with the same request.
 
 ```text
-/rakuna-code-review review pr https://github.com/owner/repository/pull/123
+/rakuna-frontend-code-review review pr https://github.com/owner/repository/pull/123
 ```
 
 The agent needs read access. If access is missing, provide a sanitized diff, description and base/head revisions. The report stays in chat. No checkout, fixes, publication or approval. The agent uses existing CI evidence and does not run code from the PR.
@@ -73,16 +75,16 @@ The agent needs read access. If access is missing, provide a sanitized diff, des
 
 | Chat request | Action |
 |---|---|
-| `/rakuna-code-review review parallel` | Request independent concurrent reviewers even for small changes. If restricted, report the fallback and preserve coverage. |
-| `/rakuna-code-review review` | Inspect local changes without edits |
-| `/rakuna-code-review fix` | Review, repair and independently audit local changes |
-| `/rakuna-code-review public-release-audit <path>` | Find private data and identify what to remove before publishing |
-| `/rakuna-code-review configure` | Reopen all categories, recommendations and custom reviewers |
-| `/rakuna-code-review configure save current` | Preview and persist confirmed session choices |
-| `/rakuna-code-review show-config` | Inspect the current profile |
-| `/rakuna-code-review configure find ada` | Find up to five matching reviewer folders |
-| `/rakuna-code-review configure export` | Export a selection for the offline form |
-| `/rakuna-code-review configure import` | Preview and confirm an attached or pasted selection |
+| `/rakuna-frontend-code-review review parallel` | Request independent concurrent reviewers even for small changes. If restricted, report the fallback and preserve coverage. |
+| `/rakuna-frontend-code-review review` | Inspect local changes without edits |
+| `/rakuna-frontend-code-review fix` | Review, repair and independently audit local changes |
+| `/rakuna-frontend-code-review public-release-audit <path>` | Find private data and identify what to remove before publishing |
+| `/rakuna-frontend-code-review configure` | Reopen all categories, recommendations and custom reviewers |
+| `/rakuna-frontend-code-review configure save current` | Preview and persist confirmed session choices |
+| `/rakuna-frontend-code-review show-config` | Inspect the current profile |
+| `/rakuna-frontend-code-review configure find ada` | Find up to five matching reviewer folders |
+| `/rakuna-frontend-code-review configure export` | Export a selection for the offline form |
+| `/rakuna-frontend-code-review configure import` | Preview and confirm an attached or pasted selection |
 
 These arguments belong to one skill. If slash commands are unavailable, name the skill and describe the action. Agent permissions, independent execution and profile persistence depend on the host. Configuration changes require confirmation. After 30 days a reminder may appear at the end of a review without pausing execution.
 
@@ -189,7 +191,7 @@ and display number. Tags describe the issue even when another reviewer discovere
 7) 🔵 ADVISORY (naming) — garden.ts:9 — seedCount holds a list of packets. Consider seedPackets. A · high
 ```
 
-Open Naming preferences in the offline form or use /rakuna-code-review configure.
+Open Naming preferences in the offline form or use /rakuna-frontend-code-review configure.
 Check 26 defaults to preserving backend and public names, preferring domain terms,
 avoiding redundant mappings and checking for drift. Low-confidence questions are
 off by default. These choices govern built-in advice only. Disabling preservation
@@ -204,7 +206,7 @@ A linked PR remains read-only and its code is never executed.
 
 ## Public release audit — find private data before sharing
 
-Run `/rakuna-code-review public-release-audit ./candidate` on an intended distribution.
+Run `/rakuna-frontend-code-review public-release-audit ./candidate` on an intended distribution.
 The old `release-audit` alias still works. This read-only check lists what to remove,
 rewrite or verify. It never deletes private data or produces a sanitized copy.
 For example, ask it to compare a draft against approved local reference files kept

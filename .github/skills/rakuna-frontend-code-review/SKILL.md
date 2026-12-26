@@ -1,12 +1,12 @@
 ---
-name: rakuna-code-review
+name: rakuna-frontend-code-review
 metadata:
   version: "4.2-RC5.2"
 argument-hint: "review [parallel] [only=css,accessibility] [add=skill] | review pr <URL> | fix | configure"
-description: Review local changes or a branch diff read-only, or fix verified issues on request. Use for project reviewer configuration, /rakuna-code-review configure, explicit review-and-repair requests, independent fix audits, or read-only public release audits and isolated evaluations of this workflow. Includes React, TypeScript, Next.js, corporate libraries and opt-in specialist reviewers. Use for “review pr followed by a URL” to review a linked pull request privately in read-only mode.
+description: Review frontend changes in local files, branch diffs or pull requests read-only, or fix verified issues on request. Use for project reviewer configuration, /rakuna-frontend-code-review configure, explicit review-and-repair requests, independent fix audits, or read-only public release audits and isolated evaluations of this workflow. Includes React, TypeScript, Next.js, corporate libraries and opt-in specialist reviewers. Use for “review pr followed by a URL” to review a linked pull request privately in read-only mode.
 ---
 
-# Rakuna Code Review
+# Rakuna Frontend Code Review
 
 Work in the user's language. Keep code and identifiers consistent with the project.
 Own the run as orchestrator. Keep an evidence ledger across rounds.
@@ -14,7 +14,7 @@ Use fresh, independent reviewers where available. Only the designated fixer edit
 
 ## 1. Establish the task
 
-A bare /rakuna-code-review starts read-only local review. Start directly even
+A bare /rakuna-frontend-code-review starts read-only local review. Start directly even
 on first use. Never display a setup menu during review, PR review or fix.
 Select one mode before any tools. Load only the applicable mode file relative to this skill.
 - “review pr <URL>” or a request to review a linked PR takes priority over local modes.
@@ -53,7 +53,7 @@ INCOMPLETE unless confirmed defects require OPEN. Never silently substitute a re
 
 After discovery use the applicable profile and configuration/catalog.md.
 No saved settings? Use catalog defaults immediately. No initial questionnaire.
-Treat `/rakuna-code-review review parallel` as an explicit user request to use
+Treat `/rakuna-frontend-code-review review parallel` as an explicit user request to use
 independent read-only subagents concurrently even for small diffs wherever
 the host permits. Preserve all applicable checks. Report any fallback.
 For explicit parallel, add=, skip=, replace=, only= or equivalent user requests, apply
