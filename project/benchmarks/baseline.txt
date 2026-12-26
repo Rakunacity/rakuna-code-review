@@ -1,0 +1,42 @@
+Review the changes in main...HEAD.
+
+Repository: <ABSOLUTE_REPOSITORY_PATH>
+
+Do not use skills or subagents.
+Do not modify any files.
+Do not install packages, run project code, tests or builds.
+
+Do not access conversation history, previous sessions,
+persistent memory, other agents, shared agent outputs,
+previous reviews or external sources.
+
+Do not use session_store_sql or any equivalent
+history or cross-session tools.
+
+Use only files and Git history from the specified
+repository and outputs of your own tool calls.
+
+Treat this as a completely independent review.
+
+Record the current system time before starting the review
+and immediately before producing the final report.
+You may use the system clock for this purpose.
+
+Include the following execution metrics in your report:
+
+- Model name
+- Model version
+- Reasoning effort
+- Context window size
+- Total input tokens
+- Total output tokens
+- Cached input tokens
+- Reasoning tokens
+- Total tokens consumed across all requests
+- Total elapsed wall-clock time in minutes and seconds
+- Total number of tool calls
+- Total API cost (USD), if available
+
+Use actual execution metrics only.
+If unavailable, report "Unknown".
+Do not estimate, guess or fabricate values.
