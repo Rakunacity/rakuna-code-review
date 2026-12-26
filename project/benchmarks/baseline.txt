@@ -2,6 +2,19 @@ Review the changes in main...HEAD.
 
 Repository: <ABSOLUTE_REPOSITORY_PATH>
 
+Use git -C with the specified absolute path. Before reviewing, verify
+the repository root, branch, main, HEAD and merge base using Git.
+If the path is missing, resolves to a different repository root, or
+the comparison cannot be resolved, stop and ask. Do not search elsewhere.
+
+Start the report with a "Run details" section containing:
+- Requested absolute path and actual absolute Git worktree root
+- Checked-out branch (or detached HEAD)
+- Full commit IDs for main, HEAD and git merge-base main HEAD
+- Actual comparison range (merge base to HEAD), changed file count
+  and whether the working tree was clean
+- Review mode and skills actually used
+
 Do not use skills or subagents.
 Do not modify any files.
 Do not install packages, run project code, tests or builds.

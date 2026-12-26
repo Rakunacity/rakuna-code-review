@@ -1,6 +1,11 @@
 # Independent review benchmark
 
-[Open the baseline prompt](baseline.txt) and copy its raw text. This run measures a single agent working without Rakuna.
+Choose a prompt and copy its raw text.
+
+- [Baseline](baseline.txt) runs one agent without skills.
+- [Rakuna parallel](rakuna-parallel.txt) requests independent reviewers and records the loaded skill path, version and actual execution mode.
+
+Compare the reported worktree root and commit IDs with the intended checkout. Keep absolute paths private and redact usernames before sharing reports.
 
 1. Open a fresh session in a clean checkout of the test application. Confirm that the local `main` branch exists and the intended review branch is checked out.
 2. Replace `<ABSOLUTE_REPOSITORY_PATH>` with the absolute path to that checkout. Keep this folder, prior reports and the answer key outside the review workspace.
