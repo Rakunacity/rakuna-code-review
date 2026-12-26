@@ -1,7 +1,11 @@
-# Async UI
+# Asynchronous UI and interaction states
 
-reproduce out-of-order responses, stale data after identity changes,
-  incomplete query keys, premature cache invalidation and duplicate submissions.
-  Check loading, empty, error, success, disabled, permission and retry states.
+Apply to each changed user-facing operation and to new or changed consumers of a long-running request, including modal dialogs, previews, downloads, uploads, saves, checkout and remote validation. Inspect actual handlers and components, not just state variable names.
 
-Trace a concrete trigger and a nearby valid case. Return evidence under section 6, or record the scope checked and any gaps.
+- **ASYNC-01 — State matrix.** Trace idle, starting, loading, successful completion, empty, partial, permission/denied, failure, cancellation, retry and stale result states as relevant. State which are implemented, observable and missing. Distinguish expected empty data and deliberate cancellation from unexpected failure. Check that errors are actionable and visible.
+- **ASYNC-02 — In-flight controls.** For exclusive requests check the triggering control, submit handlers (mouse, keyboard, shortcuts), all form inputs and selection changes, and close/cancel. Freeze or snapshot inputs that would change the request's meaning, prevent duplicate submission and guard alternate entry points. Allow intentionally editable drafts or concurrent independent operations when the contract explains them. Verify custom components forward disabled/pending props and keyboard semantics.
+- **ASYNC-03 — Real completion.** Keep UI busy or clearly queued until the operation's actual required acknowledgement, body read, delivery or other contract completion. Check finally/cleanup on every outcome, incomplete awaits, optimistic state and rollback. A user should not see success on a rejection, refusal, cancellation or unfinished required step.
+- **ASYNC-04 — Identity and race.** Check rapid edits, overlapping previews, query keys/invalidation, stale closures, out-of-order completion, retries and unmount/close/reopen. Old callbacks must not overwrite a newer request, session or tenant. Match each pending state to its own lifecycle. Check whether cancellation truly stops or ignores results.
+- **ASYNC-05 — Recoverability and accessibility.** Verify visible and assistive-technology status, retry availability, focus, disabled affordance, error clearing and preservation of last confirmed data where appropriate. Check interactions while pending and recovery after denial, failure or cancellation. Busy and error states may be missing in the component itself as well as in tests or stories.
+
+For each affected operation return a concise state matrix or equivalent evidence rows, concrete event/response ordering and a nearby intended behavior. Coordinate with concurrency, testing and accessibility; keep distinct defects and gaps visible.

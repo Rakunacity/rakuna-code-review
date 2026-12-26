@@ -3,7 +3,7 @@
 
 # Rakuna Frontend Code Review
 
-Review frontend changes in React, TypeScript and Next.js projects. Check component behavior, accessibility, CSS, design system usage and public APIs across local changes or a linked pull request. Request fixes separately to run a repair cycle with a follow-up audit. The agent selects relevant checks from 26 built-in reviewers. Parallel execution depends on the host.
+Review frontend changes in React, TypeScript and Next.js projects. Check component behavior, accessibility, CSS, design system usage and public APIs across local changes or a linked pull request. Request fixes separately to run a repair cycle with a follow-up audit. The agent selects relevant checks from 28 built-in checks. Parallel execution depends on the host.
 
 ## Install and try it
 
@@ -19,14 +19,16 @@ If the skill is unavailable, stop and tell me.
 
 Replace `main` with your base branch. To inspect uncommitted work, omit the range. Confirm the session loaded the skill. If discovery fails, check the workspace root and the installed folder name.
 
-## Quick commands · 4.2 RC5.2
+## Quick commands · 4.3 RC1
 
-No setup is required. A bare `/rakuna-frontend-code-review` starts a read-only local review. Eight core checks are enabled by default. Other checks follow the affected code and its consumers. A saved project profile can override these defaults.
+No setup is required. A bare `/rakuna-frontend-code-review` starts a read-only local review with parallel scheduling by default, subject to the host. Eight core checks are enabled by default. Other checks follow the affected code and its consumers. A saved project profile can override these defaults.
 
 | Request | Result |
 |---|---|
-| `/rakuna-frontend-code-review review parallel` | Request independent concurrent reviewers even for small changes. If restricted, report the fallback and preserve coverage. |
+| `/rakuna-frontend-code-review review parallel` | Explicitly request the default concurrent schedule. |
+| `/rakuna-frontend-code-review review sequential` | Request one reviewer at a time for this run. |
 | `/rakuna-frontend-code-review review` | Review local changes without edits |
+| `/rakuna-frontend-code-review review trace` | Include a private per-rule evidence and finding-disposition appendix |
 | `/rakuna-frontend-code-review review add=team-naming` | Include one extra skill for this run |
 | `/rakuna-frontend-code-review review add=team-naming,team-ui` | Include two extra skills |
 | `/rakuna-frontend-code-review review skip=naming` | Omit optional naming checks this time |
@@ -53,7 +55,7 @@ When upgrading, move the previous installation out of skill discovery after pres
 
 Reviewers check previous behavior before classifying older defects. The final report uses one number per finding in a single pass. Ask for the **evidence matrix** to see which reviewers supported each finding and where they disagreed. Multiple passes in one context cannot establish independent agreement. Fresh isolated reviewers can work sequentially.
 
-UI testing checks apply even without a test suite. Changes to browser input handling trigger security review in auto mode. Existing configuration files remain compatible.
+UI and Storybook state/coverage checks apply even without a test suite. Changes to browser input handling trigger security review in auto mode. Dependency resolution and corporate telemetry have dedicated auto-selected reviewers. Existing configuration files remain compatible; previous selections retain their existing settings and newly introduced IDs inherit Auto.
 
 ## Review a pull request
 
@@ -90,7 +92,7 @@ These arguments belong to one skill. If slash commands are unavailable, name the
 
 ## Set up checks
 
-Use configure list in the target workspace to inspect 26 checks across four groups. Recommended marks suggested checks. Request changes by name or edit the offline form.
+Use configure list in the target workspace to inspect 28 checks across five groups. Recommended marks suggested checks. Request changes by name or edit the offline form.
 
 | Mode | Behavior |
 |---|---|
@@ -172,12 +174,12 @@ Missing answers leave consumer usage unverified. No telemetry is added automatic
    meaning, units, predicates and effects. Potential Naming Issue is advisory only.
    Use Extend or Replace to add a team naming skill. The shared contract gate remains.
 
-Previously exported 21- and 24-check profiles can be imported. Review the added
+Previously exported 21-, 24- and 26-check profiles can be imported. Review the added
 checks before saving. Run configure to revisit retained or disabled choices.
 
 ### Reading the report
 
-Single-pass findings use display numbers. Repairs and follow-ups retain stable IDs across rounds. Only severity gets a colored circle. Plain text keeps the severity word. Only naming, security, accessibility, privacy, data-loss and financial
+Single-pass findings use display numbers. Repairs and follow-ups retain stable IDs across rounds. Only severity gets a colored circle. Naming concerns and unresolved material source-of-truth questions receive the separate 👺 and 🚨 markers, respectively. Plain text keeps the severity word. Only naming, security, accessibility, privacy, data-loss and financial
 receive visible tags by default, at every severity. Other findings keep their severity
 and display number. Tags describe the issue even when another reviewer discovered it.
 
@@ -234,3 +236,12 @@ are relative to the installed directory. Keep the entire tree when moving the sk
 For maintainers, run `node scripts/check-layout.cjs` from the trusted skill directory
 after editing. It verifies internal paths, catalog order, offline picker metadata and
 reviewer reachability without loading project code. This check is separate from review.
+
+## Enterprise frontend checks
+
+The workflow now explicitly checks task requirements and undisclosed scope, effective library versions and conflicting sources, justified CSS choices, semantic markup, async UI states, partial component replacement, accessible themes and design-system reuse, Storybook documentation and verification evidence, public migrations, portable dependency resolution and corporate telemetry/error reporting. The telemetry reviewer compares the actual SDK contract with product interaction requirements and approval policy; no fixed vendor or organization is assumed. Supply private requirements and approved links or excerpts in the review request when needed, or configure sources for a workspace. For unresolved material source questions the report uses 🚨. Demonstrated naming concerns use 👺.
+
+Reviewers return rule IDs, affected items, source and observations. Trace gives the private original-to-final finding mapping; the normal review validates these records as well. A trace ID or an agent's claim alone is not proof of execution. Verify against the actual tool history. Test this workflow on a representative project before relying on it.
+
+27. Telemetry & Analytics compares installed SDK/wrapper semantics, failure and success paths, event policy, versioned APIs, safe data handling and organization-specific approvals.
+28. Dependency Resolution & Versions traces manifests, locks and consumer resolution for local references, portability, registry provenance, pins, downgrades, peer ranges and supported alternatives. Both default to Auto and can be configured independently of frontend settings. The new private trace mode is optional.

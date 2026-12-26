@@ -6,7 +6,7 @@ The changed line can be a TS import, template, dependency or bundler setting.
 
 Load only relevant files from this directory.
 
-- Order, matching, inheritance, variables, layers or changed precedence → cascade.md.
+- Order, matching, inheritance, variables, layers, changed precedence, inline styles, important declarations, tokens, selector or stacking maintainability → cascade.md.
 - Global styles, design systems, CSS Modules, CSS-in-JS, portals, shadow roots,
   independently loaded apps, shared themes or bundles → isolation.md.
 - Geometry, accessibility, performance, responsive behavior or confirming a visible

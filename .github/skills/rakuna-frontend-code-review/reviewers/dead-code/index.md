@@ -48,3 +48,10 @@ Use approved, revision-matched diagnostics as independent leads when available.
 Examples include ESLint, Knip, ts-prune, depcheck, Vulture, deptry, Staticcheck,
 Go deadcode, IDE inspections, detekt and .NET analyzers. Check applicable targets and
 exclusions. Follow the shared execution gate. Never install tools for this review.
+
+## Mixed UI replacements
+
+- **DEAD-01 — Partial replacement.** When a new component/feature replaces an existing one in its directory or a neighboring one, trace production roots before and after. Build a reachability graph of retained and retired components, helpers, hooks, types, styles, assets, localization keys, event names, fixtures and configuration. Identify orphaned chains even when their internal callers remain. Include newly dead unchanged code; do not flag the entire old directory if the new feature reuses part of it.
+- **DEAD-02 — Non-production roots.** Identify branches now reachable only from old tests, stories, demos, docs or obsolete CI registration. Preserve intentional compatibility fixtures and public interfaces; report obsolete product paths, stale demos and associated maintenance burden separately. A unit test for dead product functionality is not a production use.
+- **DEAD-03 — Evidence and safe boundary.** List the retired production entry point, orphan chain, remaining non-production roots, dynamic/public uses inspected, and exact symbols that remain necessary. Separate proved private dead code from candidates requiring owner or external-consumer verification. Coordinate cleanup across documentation, stories, CSS and event names. A generic “remove old files” instruction is insufficient; never remove working shared code.
+- **DEAD-04 — Unused or duplicative work.** Trace discarded pure computations, commented-out code, unused helper/dependency and unsupported abstractions. Verify side effects and actual needs before calling them dead. Separate unnecessary but reachable extra logic from genuinely unreachable code; cross-reference task scope and supported library alternatives.

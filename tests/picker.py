@@ -8,7 +8,8 @@ with sync_playwright() as pw:
  errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.goto(Path('.github/skills/rakuna-frontend-code-review/assets/configure.html').resolve().as_uri())
- assert p.locator('main article').count()==26
+ assert p.locator('main article').count()==28
+ assert p.is_checked('#telemetry') and p.is_checked('#dependencies')
  assert not p.is_checked('#nextjs') and p.locator('main strong').count()>0
  p.select_option('#accessibility >> xpath=ancestor::article/select','replace')
  p.fill('input[aria-label="Accessibility skill"]','team-ada')
@@ -30,6 +31,8 @@ with sync_playwright() as pw:
  assert prefix=='/rakuna-frontend-code-review configure import'
  obj=json.loads(data)
  assert obj['custom'][0]['when']==['**/*.java']
+ assert obj['format']=='review-selection-v5' and len(obj['checks'])==28
+ assert obj['checks']['telemetry']['mode']=='auto' and obj['checks']['dependencies']['mode']=='auto'
  assert obj['checks']['accessibility']['mode']=='replace' and obj['checks']['naming']['mode']=='extend'
  with p.expect_download() as dl:p.click('#save')
  assert json.loads(dl.value.path().read_text())==obj
@@ -61,6 +64,12 @@ with sync_playwright() as pw:
   assert 'Invalid' in p.inner_text('#message'),(target,key)
   p.click('#prepare')
   assert p.input_value('#command')==cmd
+ legacy=json.loads(data)
+ legacy['format']='review-selection-v4'
+ del legacy['checks']['telemetry'],legacy['checks']['dependencies']
+ paste(legacy)
+ p.click('#prepare')
+ assert p.input_value('#command')==cmd
  partial=json.loads(data)
  del partial['custom'],partial['checks']['naming']['requireIndependent']
  paste(partial)
@@ -72,5 +81,5 @@ with sync_playwright() as pw:
  p.set_viewport_size({'width':390,'height':844})
  assert p.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
  assert not errors,errors
- print('Chromium picker, replace, extend, Java, message, roundtrip, stale state, independence, six invalid imports, partial import and mobile width OK')
+ print('Chromium picker, replace, extend, Java, message, roundtrip, stale state, independence, six invalid imports, v4 migration, partial import and mobile width OK')
  b.close()

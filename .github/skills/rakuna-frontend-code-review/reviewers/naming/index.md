@@ -41,3 +41,11 @@ for top issues with a specific reason and safe alternative or question. Never po
 - Low means evidence is missing. Suppress by default. With reportLowConfidence true,
   give only a verification question under gaps, identifying the missing evidence.
   Never speculate about better names. Omit taste-only findings at any confidence.
+
+## Domain drift across the codebase
+
+- **NAME-01 — Concept, shape and flow.** Establish the real entity/representation from fields, units, shape, producer, consumers and contract. When a misleading business concept spreads through types, files, function names, hooks, state variables, props, dialog/component names or exported APIs, trace all affected layers and provide one coherent naming finding with concrete examples from each. A single suggested rename without the semantic proof is incomplete.
+- **NAME-02 — Behavior/name divergence.** Compare predicate, selection, method promise and side effects before and after. A stable name can become misleading when accepted inputs, categories or return semantics change. Preserve legitimate requested behavior; recommend renaming or a migration consistent with the contract rather than reverting the behavior merely to match a name.
+- **NAME-03 — Contract and consistency.** Check project-established naming conventions (including callback prop versus local handler naming) from actual comparable declarations. Keep server keys, published names and necessary pass-through terms protected; offer a compatible alias or scoped local improvement only when justified. Do not attribute a convention to a linter without evidence.
+
+Tag demonstrated naming-quality concerns with 👺 in addition to the severity and naming category in the private report. Preserve the actual contract separately from any proposed semantic improvement.

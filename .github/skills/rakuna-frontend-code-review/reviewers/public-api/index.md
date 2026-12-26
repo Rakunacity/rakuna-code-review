@@ -49,3 +49,9 @@ the active export condition. Compare its declarations and runtime behavior with
 the candidate revision. A distinguishing symbol can reveal a stale build. Its presence
 alone cannot establish full provenance. Report mismatched versions as a verification
 gap. Never rebuild, relink or install a package to resolve this during read-only review.
+
+## Explicit change inventory
+
+- **API-01 — Public change detection.** Inventory all introduced, renamed, removed or re-exported symbols and changed signatures/types, entry paths and default/named exports. Explicitly report a changed public name or migration even where approved, with old/new import, affected release/consumers, alias compatibility and any migration requirement. Classify compatible intentional changes as information, not a merge blocker. Distinguish private local renames.
+- **API-02 — Candidate artifact identity.** Cross-check effective package manifests, aliases, lockfiles, installed/resolved package and consuming app references, especially after locally built/packed libraries were used. Report any uncommitted/unpublished dependency or stale artifact that invalidates the consumer verification. Route installation and supply-chain issues to the dependency reviewer and preserve the API comparison.
+- **API-03 — Consumer behavior.** Trace representative unchanged consumers and documented integration contracts for changed defaults, numeric precision, return structures and callback/event order. A passing test of an explicitly supplied parameter may miss a default relied on by another consumer. Include relevant unchanged consumer paths and valid controls.

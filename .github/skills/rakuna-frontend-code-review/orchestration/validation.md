@@ -13,8 +13,7 @@ Maintain one record per root cause. Use stable IDs such as F1 across iterations.
 | Verification | Test or inspection that would disprove the claim |
 
 Validate high-impact claims independently where possible. Challenge each with a counterexample.
-Merge duplicates by root cause and affected behavior, retaining reviewer attribution.
-Keep distinct failures on the same line separate. Resolve incompatible proposals against
+Merge duplicates by root cause and affected behavior, retaining reviewer attribution. Group related findings only if each distinct affected candidate, mechanism, concrete consequence, source, and remedy remains visible. Never discard a supported finding because of low severity, lack of votes or overlap in a file/category. Keep distinct failures on the same line separate. Resolve incompatible proposals against
 the task contract and verified evidence. Escalate genuine policy conflicts without guessing.
 A reviewer vote alone never establishes correctness.
 
@@ -37,7 +36,7 @@ each expected row a status from its actual result, including solo work.
    assignments with the reason. Never shrink the original expected set.
 2. **Check evidence.** Match every row to its scope, applicable rules and
    triggered guides. A file read, unrelated finding or sample of a larger set
-   cannot close a row. A clean check needs a concrete observation. For a CSS
+   cannot close a row. Reconcile applicable guide rule IDs against the candidate inventory. For each rule require a locatable observation per affected candidate or a supported common selector; record non-applicability with specific evidence. Where explicit rule IDs exist, a generic module result without those records is UNVERIFIED or PARTIAL. A clean check needs a concrete observation. For a CSS
    cascade finding require the visual guide and distinguish inference from
    observation. Flag absent returns as SKIPPED and unsupported claims as
    UNVERIFIED. Keep disabled and inapplicable topics outside totals with reasons.
@@ -53,6 +52,8 @@ each expected row a status from its actual result, including solo work.
    passes do not reset the budget or count as writer rounds. Never retry
    completed scope. On a changed revision invalidate affected results and
    report the mismatch instead of combining snapshots.
+
+Cross-check every original returned finding and material question against the consolidated output. Record accepted (final display number), merged (display number and shared root cause), rejected (counterevidence and reason), or outside scope (reason). Unsupported findings remain a named verification gap where material. Restore missing supported findings before sending; do not let count, formatting or output minimization suppress distinct evidence. Keep source questions marked 🚨 visible even if other findings establish OPEN. If a report-size limit prevents inclusion, explicitly identify the omitted IDs and coverage limit. Never label a truncated review complete.
 
 Record recovered and remaining gaps. COMPLETE + PARTIAL + SKIPPED + BLOCKED +
 UNVERIFIED must equal the final expected count. If the inventory or arithmetic

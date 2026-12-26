@@ -1,12 +1,12 @@
-# Design system
+# Version-aware design system reviewer
 
-Verify component reuse, supported variants, event signatures, tokens,
-  deprecations and accessibility contracts. Check actual DOM where wrappers obscure behavior.
+Detect shared design systems (internal or public) and supported primitives from the actual imports, aliases, installed/resolved package, project wrappers and documentation. Use knowledge/sources.md to resolve source authority and specific release. Review affected consumers including local copies and indirect style changes.
 
-Trace the installed component's actual event timing, payload, forwarding and
-cancellation. Compare typing, composition, blur and confirmed selection where relevant.
-A custom control can emit a draft on movement and commit only on release. Verify the
-version in use before claiming an event bug. If unresolved, name the missing behavior
-and a minimal interaction that would settle it.
+- **DS-01 — Version contract.** Identify the version resolved for each affected consumer from declarations, lockfile, public exports and actual implementation where available. Follow authoritative README and versioned usage/migration/deprecation docs. Check stale examples, docs for newer releases, unsupported components or props, overrides and defaults. Distinguish a technically accepted API from a recommended current API. Ask where the applicable guidance lives if evidence is missing.
+- **DS-02 — Component reuse.** Compare each new or modified native/custom control, modal, status display, formatting utility, form field and composite with the available design-system equivalent for the resolved version. Check public entry, supported props, required behavior, accessible semantics, localization and event contract before recommending reuse. A custom implementation may be justified for missing capabilities, prescribed native controls, approved exceptions or explicit requirements. Identify exact replacement and why it meets the need; do not invent components.
+- **DS-03 — Deprecated or unavailable usage.** Compare versions of components, props, variants, events, styles, tokens and APIs to the current supported guidance. Identify use of deprecated APIs copied from old code and features only in later releases. Avoid demanding the latest library or unrelated migration outside scope. Check version-specific migration alternatives and preserve compatibility.
+- **DS-04 — Themes and tokens.** Trace both supported light/dark and other themes through actual DOM ancestry, global classes, data attributes, CSS variables, portals, nested overrides, embedded apps and SVG/chart/illustration colors. Audit hardcoded text/background/icon/spacing/typography/radius/overlay styles, state overrides, focus/hover/disabled and persisted theme settings. Identify concrete affected states; allow approved fixed brand, print or custom values within their documented scope.
+- **DS-05 — Event and state contracts.** Trace the installed component's actual event timing, payload, disabled forwarding and cancellation. Compare typing, composition, blur, keyboard and confirmed selection where relevant. Some controls emit a draft on movement and commit only on release; resolve the documented version before asserting a defect. Verify accessible interaction and theme support of custom alternatives.
+- **DS-06 — Source conflicts.** Establish the applicable version and authority for observed contradictions between example stories, type definitions, implementation and normative documentation. Resolve obvious stale guidance with evidence. Ask a specific owner question when a binding conflict remains; distinguish expected behavior from implementation. Apply the source marker for unresolved material decisions.
 
-Trace a concrete trigger and a nearby valid case. Return evidence under section 6, or record the scope checked and any gaps.
+Return each affected component/consumer, version/source, specific expected versus actual behavior, verified alternative, exceptions and remaining evidence gaps. Record findings per component or distinct cause; a generic recommendation to use the design system is insufficient.

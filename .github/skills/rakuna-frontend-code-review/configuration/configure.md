@@ -18,7 +18,7 @@ For configure list or "list checks" show the grouped list below. For the
 offline form link assets/configure.html and supply the current selection JSON.
 Do not launch an external application. Never start a review from setup.
 
-For configure find QUERY or explicit reviewer lookup, skip the 26-item setup.
+For configure find QUERY or explicit reviewer lookup, skip the full setup.
 Use only a user-designated or already approved skills directory. Ask for it if missing.
 In PR or static-only mode accept a manual approved identifier instead and skip execution. Otherwise run the bundled scripts/find-reviewer.cjs via Node with root and query as separate literal
 arguments (never interpolate untrusted shell syntax). Require 2–100 characters.
@@ -37,12 +37,12 @@ For a React SPA without Next.js, leave nextjs unchecked even in a mixed monorepo
 Recommend browser-css for UI workspaces including indirect style imports, even when no CSS file changed. Preserve the existing browser-css ID and saved modes.
 Use metadata only. Never read check bodies to populate the picker.
 
-Only for the explicit list, show all 26 checks as four readable text groups
-(Core, Frontend, Maintenance and libraries, User flows and naming) plus configured
+Only for the explicit list, show all 28 checks as five readable text groups
+(Core, Frontend, Maintenance and libraries, User flows and naming, Telemetry and dependencies) plus configured
 extras. Show human-readable names, IDs, effective modes and bindings. Indicate
 Recommended and give a short reason based on workspace evidence. Do not infer
 TypeScript from JavaScript, React or transitive dependencies. Never ask for
-26 checkbox answers, duplicate host numbering or claim boxes are preselected.
+28 checkbox answers, duplicate host numbering or claim boxes are preselected.
 Use the offline form for actual checkboxes. Preserve saved choices.
 
 Accept natural language, e.g. "all recommended except 17, replace 16 with my-ada,
@@ -54,10 +54,10 @@ Only an explicit exclusion disables future detection. Show the preview and wait.
 
 For offline editing export only this selection view, with one entry per catalog ID.
 Use a local file when authorized or return plain JSON to paste into the form.
-Example fragment (complete all 26 entries before exporting):
+Example fragment (complete all 28 entries before exporting):
 
 ```json
-{"format":"review-selection-v4","checks":{"react":{"mode":"auto","skill":"","reason":"React workspace"}}}
+{"format":"review-selection-v5","checks":{"react":{"mode":"auto","skill":"","reason":"React workspace"}}}
 ```
 
 Offer Require Consumer Discovery as an independent boolean consumers.requireDiscovery.
@@ -72,19 +72,19 @@ Never trust a path in an imported selection. Use aliases for sensitive locations
 Export these two objects alongside checks and custom. Missing fields preserve saved values.
 Offer testPolicy as standard (default) or explicit. The latter requires a direct
 request for test execution and separately for test changes. Include it in the
-profile and v4 selection. Preserve prior values when omitted. Reject other values.
+profile and v5 selection. Preserve prior values when omitted. Reject other values.
 A selection change is never itself permission to run or modify tests.
 Offer the six optional naming preferences shown in the schema below. Use those defaults
-for absent settings. Export the resolved top-level naming object in v4. Accept only
+for absent settings. Export the resolved top-level naming object in v5. Accept only
 known boolean fields, preserve omitted values and reject malformed imports atomically.
 These settings tune built-in check 26 only. They never enable a disabled check or
 override shared contract safeguards. Preview changes before confirming.
-Accept legacy review-selection-v2 with exactly the original 21 IDs and review-selection-v3
-with the original 24. Preserve saved settings for omitted checks, otherwise inherit group
+Accept legacy review-selection-v2 with exactly the original 21 IDs, review-selection-v3
+with the original 24 and review-selection-v4 with the original 26. Use review-selection-v5
+with all 28 IDs for new exports. Preserve saved settings for omitted checks, otherwise inherit group
 defaults. Preview additions and confirm. Recommend 25 for user-facing workspaces and 26
 for source code, including SDKs. Offer to bind an existing naming reviewer to 26 without
-running the same skill twice. Legacy frontend switches apply to 25 but not 22–24 or 26. Never silently activate new
-paths or policy changes. Offer independent extensions for each added category.
+running the same skill twice. Legacy frontend switches apply to 25 but not 22–24 or 26–28. Recommend telemetry and dependencies in Auto when relevant. Existing saved IDs, disabled checks and bindings remain unchanged; omitted new IDs inherit catalog Auto without rewriting the saved profile. Show new defaults in explicit configure. Never silently grant access to new paths or change policy. Offer independent extensions for each added category.
 
 A nonempty reason marks a recommendation. Recompute reasons from the current workspace.
 Accept a form export via configure import plus a file or pasted JSON. Require exact format,
@@ -101,7 +101,7 @@ When custom is omitted, retain all existing standalone reviewers. When present, 
 additions, changes, disables and removals. Confirm before applying. Require valid IDs,
 paths and globs. Reject duplicates and collisions with bound IDs. Protect mandatory
 checks and preserve existing trust settings. Resolve new entries under section 3 in knowledge/sources.md.
-Reserve the 26 catalog IDs for built-ins. Use a distinct ID such as team-naming
+Reserve the 28 catalog IDs for built-ins. Use a distinct ID such as team-naming
 for a custom naming reviewer. On a legacy collision, offer an explicit rename
 with updated references. Never silently change an existing binding.
 Store approved entries in profile.reviewers with independent true by default.
@@ -183,3 +183,7 @@ Offer migration on configure. Never silently rewrite old settings.
 Store selections in checks keyed by catalog ID with mode and optional reviewer ID.
 Omitted IDs inherit core on, frontend setting or maintenance auto by group. The selection view is separate from
 the trusted profile. Do not copy reason or raw skill input directly into runtime settings.
+
+## Requirements and organizational sources
+
+When explicitly configuring, allow the user to supply separate approved sources for issue requirements, design-system usage/migrations, error reporting SDK usage, organizational event policy, policy exceptions and approval records. Store only a confirmed source ID, workspace/package if applicable, authority, location and optional revision in the existing sources array. Keep credentials out of settings. For a one-run review a user may provide the same locations or excerpts directly in chat, overriding no binding policy or permissions. Distinguish the SDK documentation from an Analytics Team's product-event policy or approval record. Reuse authorized sources in the same scope, ask targeted questions only when missing or conflicting, and apply knowledge/sources.md. If no saved profile, begin review as usual and request only evidence actually needed.

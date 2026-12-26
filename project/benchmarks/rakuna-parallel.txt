@@ -1,4 +1,4 @@
-/rakuna-frontend-code-review review parallel
+/rakuna-frontend-code-review review parallel trace
 
 Review the changes in main...HEAD.
 
@@ -21,6 +21,7 @@ Start the report with a "Run details" section containing:
 - Absolute path to that SKILL.md and its containing skill directory
 - Absolute path to any active review profile, or "None" or "Unknown"
 - Reviewer modules actually loaded (paths relative to the skill directory)
+- Private rule evidence and original-to-final finding disposition appendix
 - Independent subagents actually launched, their roles, whether they ran
   concurrently, and any skipped checks or fallbacks
 

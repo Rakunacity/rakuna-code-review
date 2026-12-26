@@ -27,3 +27,8 @@ Use the confirmed comments.policy:
 In all modes, avoid noise. Group purely editorial advice and never block a PR for taste.
 Correct proven stale facts in fix mode when allowed. If intent is unclear, flag it for
 confirmation and preserve the text. Never claim blanket authorization from a preset.
+
+## Explicit comment checks
+
+- **COMMENT-01 — Missing or misleading rationale.** Compare added, modified and deleted comments with the actual underlying contract and baseline. A removed useful explanation (business constraint, backend payload semantics, accessibility behavior, non-obvious ordering or compatibility decision) can undermine maintainability even if behavior remains unchanged. Identify exact reason and restore or link it when no equivalent source remains. Do not require redundant comments.
+- **COMMENT-02 — Noise and drift.** Distinguish narration of obvious code, outdated copy-pasted explanations, obsolete commented-out implementations and valid JSDoc or policy references. Give concrete examples, avoid editorial preference, preserve meaningful comments and required directives.

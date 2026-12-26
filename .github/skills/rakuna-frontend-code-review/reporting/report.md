@@ -1,9 +1,9 @@
 ## 9. Report once
 
-Keep all user-facing reports and draft PR comments unbranded in every language
+Keep ordinary user-facing reports and draft PR comments unbranded in every language
 and verdict. Omit the reviewing program's name, slug, release number, signature,
-command prefix and installation paths everywhere, including summaries, reminders
-and footers. Use neutral aliases for branded reviewer labels. Keep relevant
+command prefix and installation paths in ordinary reports, including summaries, reminders
+and footers. An explicit private diagnostic appendix under orchestration/trace.md may show requested run identity; keep it separate from ordinary reporting and PR drafts. Use neutral aliases for branded reviewer labels. Keep relevant
 project evidence, dependency versions and commit IDs. Check the entire output
 before sending. This rule applies to reports only.
 
@@ -70,7 +70,7 @@ For COMPLETE modules use compact evidence references alongside names, grouped
 by result where appropriate. Cite a finding number or a concrete clean check
 with a location. Example: "compatibility, public-api → index.js retained the
 old export". Never give a bare count or checklist as proof. Show the full
-module records only when requested. If support is missing, downgrade before
+module records when trace or retrospective evidence is requested. Always retain rule evidence and disposition internally and show unresolved material scope or source gaps in the ordinary report. Model-reported counts by themselves cannot establish actual coverage. If support is missing, downgrade before
 computing totals. Use section 6 statuses. Show COMPLETE / expected plus the status of every gap.
 YES requires a known inventory and all COMPLETE. Use NO for known omissions,
 UNKNOWN for unresolved evidence alone, and N/A if nothing applies. Show
@@ -86,11 +86,11 @@ In Markdown, use separate paragraphs with a blank line between findings.
 Begin each with a literal bold number and closing parenthesis, e.g. `**1)**`,
 then a space, one severity circle and the uppercase label. Avoid automatic
 list markers so the number survives copying. In plain text use `1)` directly. Use 🔴 BLOCKING, 🟠 MAJOR, 🟡 MINOR or 🔵 ADVISORY.
-Keep categories, outcomes and verdicts text-only. In plain text or if emoji rendering
+Keep categories, outcomes and verdicts text-only, except for the two special markers below. In plain text or if emoji rendering
 is unsupported, omit the circle and keep the number and severity. Immediately follow with one optional
 parenthesis containing all applicable lowercase tags in this order, comma-separated:
 naming, security, accessibility, privacy, data-loss, financial. Use only these six unless explicitly requested.
-No empty parentheses. Keep these literal labels in all languages. Assign by demonstrated
+No empty parentheses. Keep these literal labels in all languages. After severity and tags, use 👺 for a demonstrated naming-quality concern (including advisory) and 🚨 for unresolved material source-of-truth conflict, unavailable governing requirements or indicated required approval/policy evidence. Use the markers only for these cases, with a precise question under source decisions when appropriate. Do not mark an ordinary informational item or an approved exception. Do not use the markers as severity. Assign by demonstrated
 issue regardless of reviewer, severity or status. Include naming for misleading identifiers,
 security for trust or protection failures, accessibility for barriers to disabled users.
 Use privacy for improper collection, disclosure, tracking or retention of personal data,
@@ -102,7 +102,7 @@ Combine tags on one item when supported. Never reproduce real sensitive values.
 An accessible name alone does not imply a naming issue. Never inflate severity for a tag.
 Do not print the catalog beside issues. Keep reviewer coverage separate.
 
-Then give location, consequence, evidence and remedy or verification. Keep stable
+Then give exact path and line or symbol, consequence, evidence and remedy or verification. For each distinct valid finding retain its concrete affected candidates and source; do not summarize several different cases into a vague category. Distinguish factual defects, quality concerns, verification gaps and compatible or intentionally approved public migrations. Preserve user-actionable source questions in a visible 'Source-of-truth decisions' section when applicable; cite conflicting/missing sources and ask the specific owner question. An unresolved rule cannot be silently marked satisfied. Keep stable
 IDs internal for single-pass reviews. Show them after severity and tags for repairs,
 audits, follow-ups with existing IDs or explicit requests. Use display numbers
 for references within a single report.

@@ -3,7 +3,7 @@
 
 # Rakuna Frontend Code Review
 
-Review frontend changes in React, TypeScript and Next.js projects. Check component behavior, accessibility, CSS, design system usage and public APIs across local changes or a linked pull request. Request fixes separately to run a repair cycle with a follow-up audit. The agent selects relevant checks from 26 built-in reviewers. Parallel execution depends on the host.
+Review frontend changes in React, TypeScript and Next.js projects. Check component behavior, accessibility, CSS, design system usage and public APIs across local changes or a linked pull request. Request fixes separately to run a repair cycle with a follow-up audit. The agent selects relevant checks from 28 built-in checks. Parallel execution depends on the host.
 
 ## Install and try it
 
@@ -23,7 +23,7 @@ Replace `main` with your base branch. To inspect uncommitted work, omit the rang
 
 Run `/rakuna-frontend-code-review configure` to select checks or attach your own reviewers. The [offline form](.github/skills/rakuna-frontend-code-review/assets/configure.html) opens locally after download. Use the [full guide](.github/skills/rakuna-frontend-code-review/README.md) for configuration, fixes, audits and profile settings.
 
-## Quick commands · 4.2 RC5.3
+## Quick commands · 4.3 RC1
 
 No setup is required. A bare `/rakuna-frontend-code-review` starts a read-only local review. Local and PR reviews request parallel reviewers by default, even on small changes. The report distinguishes the requested schedule from observed execution. Eight core checks are enabled by default. Other checks follow the affected code and its consumers. A saved project profile can override these defaults.
 
@@ -32,6 +32,7 @@ No setup is required. A bare `/rakuna-frontend-code-review` starts a read-only l
 | `/rakuna-frontend-code-review review parallel` | Explicitly request the default parallel schedule. |
 | `/rakuna-frontend-code-review review sequential` | Run reviewers one at a time for this review. For PRs append `sequential` after the URL. |
 | `/rakuna-frontend-code-review review` | Review local changes without edits |
+| `/rakuna-frontend-code-review review trace` | Include a private per-rule evidence and finding-disposition appendix |
 | `/rakuna-frontend-code-review review add=team-naming` | Include one extra skill for this run |
 | `/rakuna-frontend-code-review review add=team-naming,team-ui` | Include two extra skills |
 | `/rakuna-frontend-code-review review skip=naming` | Omit optional naming checks this time |
@@ -58,7 +59,7 @@ When upgrading, move the previous installation out of skill discovery after pres
 
 Reviewers check previous behavior before classifying older defects. The final report uses one number per finding in a single pass. Ask for the **evidence matrix** to see which reviewers supported each finding and where they disagreed. Multiple passes in one context cannot establish independent agreement. Fresh isolated reviewers can work sequentially.
 
-UI testing checks apply even without a test suite. Changes to browser input handling trigger security review in auto mode. Existing configuration files remain compatible.
+UI and Storybook state/coverage checks apply even without a test suite. Changes to browser input handling trigger security review in auto mode. Dependency resolution and corporate telemetry have dedicated auto-selected reviewers. Existing configuration files remain compatible; previous selections retain their existing settings and newly introduced IDs inherit Auto.
 
 ## Review a pull request
 
@@ -83,7 +84,7 @@ This is an instruction-based workflow. A host may restrict delegation or omit ch
 
 ## Verification before release
 
-From the repository root run `node .github/skills/rakuna-frontend-code-review/scripts/check-layout.cjs`. For the offline picker run `python3 tests/picker.py` with Python Playwright and Chromium installed. Set `CHROMIUM_PATH` if using a separate Chromium executable.
+From the repository root run `node .github/skills/rakuna-frontend-code-review/scripts/check-layout.cjs`. Run `node tests/selection.cjs` for the data-contract smoke check. For the real offline picker browser test run `python3 tests/picker.py` with Python Playwright and Chromium installed. Set `CHROMIUM_PATH` if using a separate Chromium executable.
 
 The browser test does not exercise Copilot. Test these cases separately in a disposable project before relying on the workflow.
 
@@ -96,3 +97,9 @@ The browser test does not exercise Copilot. Test these cases separately in a dis
 ## Project materials
 
 [Benchmark prompts, notes and marketing materials](project/README.md)
+
+## Enterprise frontend checks
+
+The workflow now explicitly checks task requirements and undisclosed scope, effective library versions and conflicting sources, justified CSS choices, semantic markup, async UI states, partial component replacement, accessible themes and design-system reuse, Storybook documentation and verification evidence, public migrations, portable dependency resolution and corporate telemetry/error reporting. The telemetry reviewer compares the actual SDK contract with product interaction requirements and approval policy; no fixed vendor or organization is assumed. Supply private requirements and approved links or excerpts in the review request when needed, or configure sources for a workspace. For unresolved material source questions the report uses 🚨. Demonstrated naming concerns use 👺.
+
+Reviewers return rule IDs, affected items, source and observations. Trace gives the private original-to-final finding mapping; the normal review validates these records as well. A trace ID or an agent's claim alone is not proof of execution. Verify against the actual tool history. Test this workflow on a representative project before relying on it.

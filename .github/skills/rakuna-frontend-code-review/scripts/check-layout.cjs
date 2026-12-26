@@ -25,7 +25,7 @@ for (const key of ['README.md','assets/configure.html']) {
 const rows = read('configuration/catalog.md').split('\n')
   .filter(line => /^\| \d+ \|/.test(line))
   .map(line => line.split('|').slice(1,-1).map(x=>x.trim()))
-assert.equal(rows.length,26)
+assert.equal(rows.length,28)
 for (const [i,row] of rows.entries()) {
   assert.equal(row.length,5)
   assert.equal(row[0],String(i+1))
@@ -69,3 +69,40 @@ assert(version, 'Missing metadata version')
 const report = read('reporting/report.md')
 assert(!/rakuna|version footer/i.test(report) && !report.includes(version), 'Report branding detected')
 assert(report.includes('unbranded') && report.includes('**1)**'))
+
+// Check that the concrete rules are uniquely addressable and that their modules are routed.
+// These assertions validate the installation and trace contract, not model compliance.
+const rules = new Map()
+for (const key of visited) {
+  const source = read(key)
+  for (const [,id] of source.matchAll(/^\s*- \*\*([A-Z][A-Z0-9]*-\d{2})\s+—/gm)) {
+    assert(!rules.has(id),'Duplicate rule ID: '+id)
+    rules.set(id,key)
+  }
+}
+for (const [prefix,key,min] of [
+  ['REQ','reviewers/core/requirements.md',5],
+  ['SRC','knowledge/sources.md',5],
+  ['ERR','reviewers/core/errors.md',4],
+  ['CON','reviewers/core/concurrency.md',4],
+  ['ASYNC','reviewers/frontend/async-ui.md',5],
+  ['DS','reviewers/frontend/design-system.md',6],
+  ['STORY','reviewers/frontend/testing.md',5],
+  ['CSS','reviewers/css/cascade.md',3],
+  ['A11Y','reviewers/accessibility/index.md',3],
+  ['DEAD','reviewers/dead-code/index.md',4],
+  ['NAME','reviewers/naming/index.md',3],
+  ['API','reviewers/public-api/index.md',3],
+  ['COMMENT','reviewers/comments/index.md',2],
+  ['TEL','reviewers/telemetry/index.md',11],
+  ['DEP','reviewers/dependencies/index.md',6],
+]) {
+  const ids=[...rules].filter(([id,file])=>id.startsWith(prefix+'-') && file===key)
+  assert(ids.length>=min,'Missing concrete rules: '+prefix)
+}
+assert(rows.some(r=>r[1]==='telemetry'&&r[4]==='reviewers/telemetry/index.md'))
+assert(rows.some(r=>r[1]==='dependencies'&&r[4]==='reviewers/dependencies/index.md'))
+assert(read('configuration/options.md').includes('| `trace` |'))
+assert(read('orchestration/trace.md').includes('Disposition matrix'))
+assert(report.includes('👺')&&report.includes('🚨'))
+console.log('Validated',rules.size,'unique concrete rule IDs, source and naming markers, and trace routing.')
